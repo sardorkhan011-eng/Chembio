@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><!--BUILD:20261211s-->
+<head><!--BUILD:20261211u-->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chemistry and Biology by Sardorbek Sobirov</title>
@@ -1132,7 +1132,7 @@ function tourEnd(){var o=document.getElementById("tro");if(o)o.style.display="no
 var _trHome=home;home=function(){_trHome.apply(this,arguments);if(USER&&TRU!=USER&&!(S.pin&&!unlocked())){TRU=USER;if(!S.tour)setTimeout(function(){if(!S.tour)tour(0)},400)}};
 
 /* AUTO-UPDATE CHECK */
-var APPN=2026121101,APPB="20261211s",UPDSH=false;
+var APPN=2026121101,APPB="20261211u",UPDSH=false;
 function updBar(){if(UPDSH)return;UPDSH=true;var b=document.createElement("div");b.id="updb";b.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:10001;background:#16a34a;color:#fff;border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;font-weight:800;box-shadow:0 6px 24px rgba(0,0,0,.4)";
 b.innerHTML='<span style="flex:1">'+T2("Вышла новая версия приложения","Ilovaning yangi versiyasi chiqdi")+'</span><button style="border:0;border-radius:12px;padding:8px 14px;font-weight:900;background:#fff;color:#166534" onclick="updGo()">'+T2("Обновить","Yangilash")+'</button>';document.body.appendChild(b)}
 function updGo(){try{save()}catch(e){}var u=location.href.split("#")[0].split("?")[0];location.replace(u+"?v="+Date.now())}
@@ -1216,7 +1216,7 @@ h+='</div><div class="rfloor"'+(r.fl?' style="background:'+(RF.filter(function(x
 var ms=MET.filter(function(x){return owns(x.id)}).map(function(x){return x.e}),aw=S.aw||{},ak=Object.keys(aw).sort(function(a,b){return +b.slice(1)-+a.slice(1)}).slice(0,6).map(function(k){return["🥇","🥈","🥉"][aw[k]-1]});
 var trs=PIC.filter(function(x){return x.z&&owns("a"+x.id)}).map(function(x){return picH(x)});
 h+=(ms.concat(ak).join(" ")||'<span class="rmute">—</span>')+'</div>'+(trs.length?'<div class="rtr">'+trs.map(function(x){return'<span>'+x+'</span>'}).join("")+'</div>':'')+'</div>';
-h+='<div class="rme"><div class="rav">'+avh(avEnc(S))+'</div><div class="rnp">'+nmh(USER,avEnc(S))+'</div></div>';
+h+='<div class="rme" onclick="rmSec()"><div class="rav">'+avh(avEnc(S))+'</div><div class="rnp">'+nmh(USER,avEnc(S))+'</div></div>';
 h+='<div class="rchest"><div class="rct">'+T2("Сундук","Sandiq")+'</div><div>💡 ×'+nInv("h5")+'</div><div>⏱ ×'+nInv("tm")+'</div></div></div></div>';
 // collections
 var fr=FRM.filter(function(x){return owns(x.id)}),tt=TTL.filter(function(x){return owns(x.id)});
@@ -1277,6 +1277,16 @@ var tj=TK.length;TK.push({t:d.t,src:d.src,x:x,q:d.q});IDX["t"+tj]={o:TK[tj],back
 var mj=CHM.length;CHM.push({g:9,hid:d.h,t:d.t,src:d.src,x:x,pool:d.pool});IDX["m"+mj]={o:CHM[mj],back:"tasks()",nx:""}});
 })();
 (function(){var _b=exBuild;exBuild=function(v,sub){if(v!=3||sub!="chem")return _b(v,sub);var a=[],b=[];CHM.forEach(function(c,j){if(c.hid&&c.pool)c.pool.forEach(function(_,i){(c.hid==1?a:b).push({a:"chem",j:j,i:i,t:"m",o:shR([0,1,2,3],Math.random)})})});return shR(shR(a,Math.random).slice(0,22).concat(shR(b,Math.random).slice(0,8)),Math.random)}})();
+
+/* TEACHER SECRET */
+var _sc=0,_st=0;
+function rmSec(){var n=Date.now();if(n-_st>5000)_sc=0;_st=n;if(++_sc<7)return;_sc=0;
+var v=prompt("Code");if(!v)return;v=v.trim().toLowerCase();
+if(!(window.crypto&&crypto.subtle)){alert("HTTPS?");return}
+crypto.subtle.digest("SHA-256",new TextEncoder().encode("ixlos|"+v)).then(function(b){var x=Array.from(new Uint8Array(b)).map(function(c){return("0"+c.toString(16)).slice(-2)}).join("");
+if(x!=="848152d49802c790bbeb0181bbe9a9b9959e91b9f3c75f91d3e9cc5a4235e13d"){alert("✗");return}
+dlDay().then(function(d){if((S.sg||0)>=d){alert(T2("Сегодня уже получено. Приходите завтра.","Bugun olingan. Ertaga keling."));return}
+S.dw=(S.dw||0)+200;S.sg=d;save();pushSoon();alert("+200");if(typeof rmHome=="function")rmHome()})})}
 
 var LASTRAW=null;try{LASTRAW=localStorage.getItem("bc-last:"+(localStorage.getItem("bc-user")||""))}catch(e){}
 function restoreLast(){try{if(!USER)return;var o=JSON.parse(LASTRAW||"null");if(!o||!o.f||o.f=="home"||Date.now()-o.t>12*3600*1000)return;if(S.pin&&!unlocked())return;var f=window[o.f];if(typeof f=="function"&&(PLAIN.indexOf(o.f)>=0||["lesson","grade","cgrade","duelRoom"].indexOf(o.f)>=0))f(o.a===null?undefined:o.a)}catch(e){}}
