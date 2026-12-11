@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><!--BUILD:20261211e-->
+<head><!--BUILD:20261211k-->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chemistry and Biology by Sardorbek Sobirov</title>
@@ -240,6 +240,47 @@ h2{font-weight:800}
 .awr:last-child{border-bottom:0}.awr.me{font-weight:900}
 .awm{font-size:24px}.awn{flex:1;overflow-wrap:anywhere}.awv{font-weight:900}
 .awbt{display:flex;gap:8px;margin-top:8px}.awbt .main{flex:1;margin:0}
+.dlr{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}
+.dlt{border:2px solid var(--line);border-radius:12px;padding:8px 2px;background:var(--surf);opacity:.6}
+.dlt small{display:block;font-size:11px;font-weight:700}.dlt b{font-size:17px}
+.dlt.past{opacity:1;background:color-mix(in srgb,#12a150 18%,var(--surf));border-color:#12a150}
+.dlt.now{opacity:1;background:#ffc83d;color:#3b2a00;border-color:#e0a516;transform:scale(1.08);box-shadow:0 4px 12px rgba(224,165,22,.5)}
+
+.track[onclick="rmHome()"],.track[onclick="fcHome()"],.track[onclick="tour(0)"]{display:grid;grid-template-columns:58px 1fr;column-gap:14px;align-items:center}
+.track[onclick="rmHome()"]::before,.track[onclick="fcHome()"]::before,.track[onclick="tour(0)"]::before{grid-row:1 / span 3;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:30px;background:color-mix(in srgb,var(--acc) 22%,var(--surf));box-shadow:inset 0 -4px 0 color-mix(in srgb,var(--acc) 30%,transparent)}
+.track[onclick="rmHome()"]::before{content:"🏠"}.track[onclick="fcHome()"]::before{content:"🃏"}.track[onclick="tour(0)"]::before{content:"❓"}
+.track[onclick="rmHome()"],.track[onclick="fcHome()"],.track[onclick="tour(0)"]{border:2px solid var(--acc);border-bottom-width:6px;background:color-mix(in srgb,var(--acc) 14%,var(--surf))}
+
+.room{border-radius:22px;overflow:hidden;border:3px solid var(--rl);background:var(--rb);box-shadow:0 8px 22px rgba(0,0,0,.2);margin:10px 0}
+.rwall{position:relative;background:linear-gradient(var(--ra),var(--rb));padding:22px 12px 10px}
+.rlamp{position:absolute;top:-2px;left:50%;transform:translateX(-50%);font-size:22px}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rfr{aspect-ratio:1;padding:5px;border-radius:6px;border:5px solid #8a5a2b;background:#fff8e7;box-shadow:0 3px 6px rgba(0,0,0,.35),inset 0 0 0 2px #d9b27a;cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.rfr svg{width:100%;height:100%;display:block}
+.rplus{font-size:26px;opacity:.35;color:#5a3a15}
+.rshelf{background:linear-gradient(var(--rb),var(--ra));padding:6px 10px 0}
+.rfg{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;align-items:end}
+.rfi{height:50px;font-size:32px;background:none;border:0;cursor:pointer;line-height:1}
+.rplank{height:10px;background:#8a5a2b;border-radius:3px;box-shadow:0 3px 5px rgba(0,0,0,.3)}
+.rfloor{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:end;padding:14px 10px 12px;background:repeating-linear-gradient(90deg,#c58f55 0 38px,#b97f46 38px 40px)}
+.rcab,.rchest{background:rgba(255,255,255,.82);border:2px solid #8a5a2b;border-radius:12px;padding:6px 8px;font-size:15px;font-weight:800;color:#3b2a10;min-height:60px}
+.rct{font-size:10px;font-weight:900;text-transform:uppercase;opacity:.6}
+.rcm{font-size:20px;line-height:1.2}.rtr{display:flex;gap:3px;margin-top:4px}.rtr span{width:26px;height:26px;border-radius:6px;overflow:hidden;display:inline-block}.rtr svg{width:100%;height:100%}
+.rme{text-align:center}.rav{font-size:54px;line-height:1.1}.rav .pic{width:64px;height:64px;border-radius:50%}
+.rnp{background:#fff;border:2px solid #8a5a2b;border-radius:10px;padding:3px 8px;font-size:12px;font-weight:800;color:#3b2a10;margin-top:4px;max-width:130px;overflow-wrap:anywhere}
+.rwps,.rcol{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.rwp{padding:10px 14px;border-radius:12px;border:2px solid var(--line);font-weight:800;cursor:pointer}.rwp.on{outline:3px solid var(--acc,#ffc83d)}
+.ttl2{background:var(--surf);border:2px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:800}
+.rpk{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0;max-height:46vh;overflow:auto}
+.rpi{aspect-ratio:1;border-radius:12px;border:2px solid var(--line);background:var(--surf);font-size:30px;padding:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.rpi svg{width:100%;height:100%}.rpi.on{outline:3px solid #ffc83d}.rpi.used{opacity:.45}
+
+.fcc{background:var(--surf);border:2px solid var(--line);border-radius:22px;padding:16px;margin:10px 0 12px;min-height:220px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.fcc h2{margin:6px 0 10px}.fch{color:var(--mute,#778);margin-top:24px;text-align:center;font-weight:700}
+.fca{border-top:2px dashed var(--line);margin-top:10px;padding-top:10px}
+.fcl{font-size:12px;font-weight:900;text-transform:uppercase;opacity:.6}
+.fcv{font-size:22px;font-weight:900;color:#12a150;overflow-wrap:anywhere}.fcw{opacity:.75;overflow-wrap:anywhere}
+
 .tra{text-align:center}.tre{font-size:56px;line-height:1.1}
 .trp{font-size:16px;line-height:1.5;margin:8px 0 12px}
 .trds{display:flex;justify-content:center;gap:6px;margin-bottom:12px}
@@ -571,8 +612,9 @@ function setPwScreen(n,err){setAcc("bio");PINT=n;CUR=function(){setPwScreen(n,er
 show('<div class="top"><button class="back" onclick="nameForm(\'new\')">'+t("‹ Назад")+'</button>'+langBar()+'</div><h1>'+esc(n)+'</h1><p class="mute">'+t("Для этого ученика ещё нет пароля. Задайте пароль из 6 цифр.")+'</p>'+pwBox("pn","Пароль",0)+(err?'<p class="err">'+t(err)+'</p>':'')+'<button class="main" onclick="doSetPw()">'+t("Сохранить")+'</button>');}
 function doSetPw(){var v=(document.getElementById("pn").value||"").trim();if(!/^\d{6}$/.test(v))return setPwScreen(PINT,"Пароль — ровно 6 цифр.");var d=profData(PINT);d.pin=hp(v);try{localStorage.setItem("bc-p:"+PINT,JSON.stringify(d))}catch(e){}enter(PINT)}
 var AVS=["👨‍⚕️", "👨🏻‍⚕️", "👨🏼‍⚕️", "👨🏽‍⚕️", "👨🏾‍⚕️", "👨🏿‍⚕️", "👩‍⚕️", "👩🏻‍⚕️", "👩🏼‍⚕️", "👩🏽‍⚕️", "👩🏾‍⚕️", "👩🏿‍⚕️", "👨‍🔬", "👨🏻‍🔬", "👨🏼‍🔬", "👨🏽‍🔬", "👨🏾‍🔬", "👨🏿‍🔬", "👩‍🔬", "👩🏻‍🔬", "👩🏼‍🔬", "👩🏽‍🔬", "👩🏾‍🔬", "👩🏿‍🔬", "👨‍🎓", "👨🏻‍🎓", "👨🏼‍🎓", "👨🏽‍🎓", "👨🏾‍🎓", "👨🏿‍🎓", "👩‍🎓", "👩🏻‍🎓", "👩🏼‍🎓", "👩🏽‍🎓", "👩🏾‍🎓", "👩🏿‍🎓", "👨‍🏫", "👨🏻‍🏫", "👨🏼‍🏫", "👨🏽‍🏫", "👨🏾‍🏫", "👨🏿‍🏫", "👩‍🏫", "👩🏻‍🏫", "👩🏼‍🏫", "👩🏽‍🏫", "👩🏾‍🏫", "👩🏿‍🏫", "👦", "👦🏻", "👦🏼", "👦🏽", "👦🏾", "👦🏿", "👧", "👧🏻", "👧🏼", "👧🏽", "👧🏾", "👧🏿", "🧑", "🧑🏻", "🧑🏼", "🧑🏽", "🧑🏾", "🧑🏿", "👨", "👨🏻", "👨🏼", "👨🏽", "👨🏾", "👨🏿", "👩", "👩🏻", "👩🏼", "👩🏽", "👩🏾", "👩🏿", "🧔", "🧔🏻", "🧔🏼", "🧔🏽", "🧔🏾", "🧔🏿", "🧕", "🧕🏻", "🧕🏼", "🧕🏽", "🧕🏾", "🧕🏿", "👴", "👴🏻", "👴🏼", "👴🏽", "👴🏾", "👴🏿", "👵", "👵🏻", "👵🏼", "👵🏽", "👵🏾", "👵🏿", "🩺", "💊", "💉", "🩹", "🏥", "🫀", "🧠", "🦷", "🧬", "🔬", "🦠", "🌱", "🧫", "🐝", "🦋", "🍄", "🌿", "🧪", "⚗️", "⚛️", "🔥", "💧", "⚡", "🧲", "🦊", "🐼", "🐯", "🦁", "🐸", "🐵", "🐰", "🐨", "🦄", "🐙", "🐢", "🦉", "🐬", "🐧", "🦖", "🚀", "⭐"];
-function avGrid(sel,fn){return '<div class="avg">'+AVS.map(function(a){return '<button type="button" class="avo'+(a==sel?' on':'')+'" onclick="'+fn+'(this,\''+a+'\')">'+a+'</button>'}).join("")+'</div>'}
-var REGAV=AVS[Math.floor(Math.random()*AVS.length)];
+var AVF=["👨‍🔬","👩‍🔬","👨‍🎓","👩‍🎓","👨‍⚕️","👩‍⚕️","👦","👧","🧑","🔬","🧬","🧪"];
+function avGrid(sel,fn){var L=AVF.slice();if(sel&&L.indexOf(sel)<0&&AVS.indexOf(sel)>=0)L.unshift(sel);return '<div class="avg">'+L.map(function(a){return '<button type="button" class="avo'+(a==sel?' on':'')+'" onclick="'+fn+'(this,\''+a+'\')">'+a+'</button>'}).join("")+'</div>'}
+var REGAV=AVF[Math.floor(Math.random()*AVF.length)];
 function regAv(b,a){REGAV=a;document.querySelectorAll(".avo").forEach(function(x){x.classList.toggle("on",x==b)})}
 function avPick(){setAcc("bio");CUR=avPick;show('<div class="top"><button class="back" onclick="home()">'+t("‹ Назад")+'</button>'+langBar()+'</div><h1>'+t("Выберите аватарку")+'</h1>'+avGrid(S.av,"setAv"))}
 function setAv(b,a){S.av=a;save();pushSoon();home()}
@@ -605,7 +647,7 @@ if(same)return go();
 var btn=document.querySelector("button.main");if(btn){btn.disabled=true}
 freeName(v,function(ok){if(!ok)return nameForm(mode,"Это имя пользователя уже занято. Выберите другое.",v);go()})}
 function home(){stopBoard();if(USER)pushSoon();setAcc("bio");CUR=home;if(!USER)return nameForm("first");if(S.pin&&!unlocked())return pinScreen(USER,"");
-show('<div class="top"><span class="mute">Chemistry and Biology by Sardorbek Sobirov</span>'+langBar()+'<button class="theme" onclick="toggleTheme()">'+t("Тема")+'</button></div><h1><button class="avbtn" onclick="avPick()" title="'+t("Выберите аватарку")+'">'+avh(avEnc(S))+'</button>'+t("Привет, ")+esc(USER)+'!</h1><p class="mute">'+t("Изучайте темы и закрепляйте решением тестов")+'</p><div class="who"><button onclick="nameForm(\'rename\')">'+t("Изменить имя")+'</button><button onclick="nameForm(\'new\')">'+t("Другой ученик")+'</button></div><div class="gain" style="margin:0 0 6px"><span class="coin"></span><span>'+t("Монет: ")+wallet()+'</span></div>'+card(t("Биология"),t("6–11 классы"),"br","bio","bio()")+card(t("Задачи"),t("Теория, затем задачи"),"t","tsk","tasks()")+card(t("Химия"),t("Основы с нуля"),"cm","chem","chem()")+'<button class="track" style="--acc:var(--cm)" onclick="ref()"><b>'+t("Справочник аналитика")+'</b><span class="mute">'+t("Качественные реакции, ОВР, атлас цветов, сборник реакций")+'</span></button>'+'<button class="track" style="--acc:var(--tsk)" onclick="exam()"><b>'+T2("Экзамен","Imtihon")+'</b><span class="mute">'+T2("Вариант 1 (30 вопросов) и Вариант 2 (45 вопросов) · на время","1-variant (30 savol) va 2-variant (45 savol) · vaqt bilan")+'</span></button><button class="track" style="--acc:var(--tsk)" onclick="battle()"><b>'+t("Батл")+'</b><span class="mute">'+t("10 вопросов по всей биологии · на время")+'</span></button><button class="track" style="--acc:var(--tsk)" onclick="rating()"><b>'+t("Рейтинг учеников")+'</b><span class="mute">'+t("Неделя · месяц · всё время")+'</span></button><button class="track" style="--acc:var(--gold)" onclick="shop()"><b>'+t("Магазин")+'</b><span class="mute">'+t("Аватарки, рамки, темы, подсказки, титулы")+'</span></button><button class="track" style="--acc:var(--cm)" onclick="tour(0)"><b>❓ '+T2("Как это работает","Bu qanday ishlaydi")+'</b><span class="mute">'+T2("Что где находится и как зарабатывать монеты","Nima qayerda va tanga qanday topiladi")+'</span></button>')}
+show('<div class="top"><span class="mute">Chemistry and Biology by Sardorbek Sobirov</span>'+langBar()+'<button class="theme" onclick="toggleTheme()">'+t("Тема")+'</button></div><h1><button class="avbtn" onclick="avPick()" title="'+t("Выберите аватарку")+'">'+avh(avEnc(S))+'</button>'+t("Привет, ")+esc(USER)+'!</h1><p class="mute">'+t("Изучайте темы и закрепляйте решением тестов")+'</p><div class="who"><button onclick="nameForm(\'rename\')">'+t("Изменить имя")+'</button><button onclick="nameForm(\'new\')">'+t("Другой ученик")+'</button></div><div class="gain" style="margin:0 0 6px"><span class="coin"></span><span>'+t("Монет: ")+wallet()+'</span></div>'+card(t("Биология"),t("6–11 классы"),"br","bio","bio()")+card(t("Задачи"),t("Теория, затем задачи"),"t","tsk","tasks()")+card(t("Химия"),t("Основы с нуля"),"cm","chem","chem()")+'<button class="track" style="--acc:var(--cm)" onclick="ref()"><b>'+t("Справочник аналитика")+'</b><span class="mute">'+t("Качественные реакции, ОВР, атлас цветов, сборник реакций")+'</span></button>'+'<button class="track" style="--acc:var(--tsk)" onclick="exam()"><b>'+T2("Экзамен","Imtihon")+'</b><span class="mute">'+T2("Вариант 1 (30 вопросов) и Вариант 2 (45 вопросов) · на время","1-variant (30 savol) va 2-variant (45 savol) · vaqt bilan")+'</span></button><button class="track" style="--acc:var(--tsk)" onclick="battle()"><b>'+t("Батл")+'</b><span class="mute">'+t("10 вопросов по всей биологии · на время")+'</span></button><button class="track" style="--acc:var(--tsk)" onclick="rating()"><b>'+t("Рейтинг учеников")+'</b><span class="mute">'+t("Неделя · месяц · всё время")+'</span></button><button class="track" style="--acc:var(--gold)" onclick="shop()"><b>'+t("Магазин")+'</b><span class="mute">'+t("Аватарки, рамки, темы, подсказки, титулы")+'</span></button><button class="track" style="--acc:#12a150" onclick="rmHome()"><b>'+T2("Моя комната","Mening xonam")+'</b><span class="mute">'+T2("Ваши покупки: картинки, фигурки, награды","Xaridlaringiz: rasmlar, haykalchalar, mukofotlar")+'</span></button><button class="track" style="--acc:#7a4cf0" onclick="fcHome()"><b>'+T2("Карточки для заучивания","Yodlash kartochkalari")+'</b><span class="mute">'+T2("Вопрос и ответ: запоминайте с повторением","Savol va javob: takrorlash bilan yodlang")+'</span></button><button class="track" style="--acc:#2a9df4" onclick="tour(0)"><b>'+T2("Как это работает","Bu qanday ishlaydi")+'</b><span class="mute">'+T2("Что где находится и как зарабатывать монеты","Nima qayerda va tanga qanday topiladi")+'</span></button>')}
 function bio(){setAcc("bio");CUR=bio;var h='<button class="back" onclick="home()">'+t("‹ Назад")+'</button><h1>'+t("Биология")+'</h1><p class="mute">'+t("Выберите класс.")+'</p><div class="grades">';
 GR.forEach(function(G,gi){var d=0;var N=G.ls.length;for(var q=0;q<N;q++)if(S["b"+gi+"_"+q])d++;if(G.chs)CHS.forEach(function(c,j){if((c.g||0)==gi){N++;if(S["r"+j])d++}});h+='<button class="track" onclick="grade('+gi+')"><b>'+G.g+t(" класс")+'</b><span class="mute">'+t(G.book)+'<br>'+t("уроков")+': '+d+'/'+N+'</span></button>'});show(h+'</div>')}
 function list(keys){var h="";keys.forEach(function(k,j){var l=IDX[k].o,d=S[k];h+='<button class="lesson'+(d?' done':'')+'" onclick="lesson(\''+k+'\')"><span class="dot">'+(d?'✓':(j+1))+'</span><span><b>'+ti(l)+'</b>'+badge(l)+(d?'<br><span class="mute">'+t("Пройден")+'</span>':(hasc(l)?'':'<br><span class="mute">'+t("скоро")+'</span>'))+'</span></button>'});return h}
@@ -845,7 +887,7 @@ function setSht(x){SHT=x;SHMSG="";shop()}
 function shBtn(own,on,price,buy,eq,un){if(own){return on?'<button class="shb on" onclick="'+un+'">'+T2("Снять","Yechish")+'</button>':'<button class="shb on" onclick="'+eq+'">'+T2("Надеть","Kiyish")+'</button>'}return '<button class="shb'+(wallet()<price?' dis':'')+'" onclick="'+buy+'">'+price+' <span class="coin" style="width:1em;height:1em"></span></button>'}
 function shRow(pv,name,sub,btn){return '<div class="shi"><div class="pv">'+pv+'</div><div class="nm2">'+name+(sub?'<small>'+sub+'</small>':'')+'</div>'+btn+'</div>'}
 function shop(){stopBoard();setAcc("tsk");CUR=shop;if(!S.own)S.own={};if(!S.eq)S.eq={};
-var tabs=[["av",T2("Аватарки","Avatarlar")],["ph",T2("Каталог","Katalog")],["sc",T2("Великие учёные","Buyuk allomalar")],["fr",T2("Рамки","Ramkalar")],["sk",T2("Темы","Mavzular")],["hn",T2("Подсказки","Maslahatlar")],["tt",T2("Титулы","Unvonlar")],["mt",T2("Металлы","Metallar")]];
+var tabs=[["av",T2("Аватарки","Avatarlar")],["rm",T2("🏠 Комната","🏠 Xona")],["ph",T2("Каталог","Katalog")],["sc",T2("Великие учёные","Buyuk allomalar")],["fr",T2("Рамки","Ramkalar")],["sk",T2("Темы","Mavzular")],["hn",T2("Подсказки","Maslahatlar")],["tt",T2("Титулы","Unvonlar")],["mt",T2("Металлы","Metallar")]];
 var h='<div class="top"><button class="back" onclick="home()">'+t("‹ Назад")+'</button>'+langBar()+'</div><h1>'+T2("Магазин","Do‘kon")+'</h1><div class="gain"><span class="coin"></span><span>'+T2("Монет: ","Tangalar: ")+wallet()+'</span></div><p class="mute" style="margin:8px 0 0">'+T2("Рейтинг не уменьшается от покупок.","Xaridlar reytingni kamaytirmaydi.")+'</p>';
 h+='<div class="stabs">'+tabs.map(function(x){return '<button class="'+(x[0]==SHT?'on':'')+'" onclick="setSht(\''+x[0]+'\')">'+x[1]+'</button>'}).join("")+'</div>';
 if(SHMSG)h+='<p class="shmsg">'+SHMSG+'</p>';h+='<div class="shg">';
@@ -861,6 +903,7 @@ h+=shRow("⏱",T2("+10 секунд в батле","Batlda +10 soniya"),T2("До
 h+=shRow("⏱",T2("5 × +10 секунд","5 × +10 soniya"),T2("Выгоднее на "+(5*Math.round(10*PK)-Math.round(40*PK))+" монет",(5*Math.round(10*PK)-Math.round(40*PK))+" tanga arzonroq"),'<button class="shb'+(wallet()<Math.round((40*PK))?' dis':'')+'" onclick="buyInv(\'tm\',5,'+(Math.round(40*PK))+')">'+(Math.round(40*PK))+' <span class="coin" style="width:1em;height:1em"></span></button>')}
 else if(SHT=="tt"){h+=shRow("🏷",T2("Без титула","Unvonsiz"),"",S.eq.tt?'<button class="shb on" onclick="eqp(\'tt\',\'\')">'+T2("Выбрать","Tanlash")+'</button>':'<button class="shb on" disabled>'+T2("Выбран","Tanlangan")+'</button>');
 TTL.forEach(function(x){if(x.z&&!owns(x.id))return;h+=shRow('🏷',LN(x.n),T2("Показывается рядом с именем в рейтинге","Reytingda ism yonida ko‘rinadi"),shBtn(owns(x.id),S.eq.tt==x.id,x.p,"buyItem('"+x.id+"',"+x.p+")","eqp('tt','"+x.id+"')","eqp('tt','')"))})}
+else if(SHT=="rm"){h+=rmShop()}
 else{MET.forEach(function(m){h+=shRow(m.e,'<span class="mt '+m.id+'">'+LN(m.n)+'</span>',T2("Имя в рейтинге переливается, рядом значок. Показывается высший из купленных.","Reytingda ism yaltiraydi, yonida belgi. Sotib olinganlardan eng yuqorisi ko‘rinadi."),owns(m.id)?'<button class="shb on" disabled>'+T2("Куплено","Sotib olingan")+'</button>':'<button class="shb'+(wallet()<m.p?' dis':'')+'" onclick="buyItem(\''+m.id+'\','+m.p+')">'+m.p+' <span class="coin" style="width:1em;height:1em"></span></button>')})}
 show(h+'</div>')}
 Object.assign(UZ,{"Магазин":"Do‘kon","Аватарки, рамки, темы, подсказки, титулы":"Avatarlar, ramkalar, mavzular, maslahatlar, unvonlar"});
@@ -1072,7 +1115,7 @@ var TRU=null;
 function tourSl(){return [
 ["👋",T2("Добро пожаловать!","Xush kelibsiz!"),T2("Здесь вы учите биологию и химию, решаете тесты и соревнуетесь с другими учениками. Коротко: что где находится и как зарабатывать монеты.","Bu yerda biologiya va kimyoni o‘rganasiz, testlar yechasiz va boshqa o‘quvchilar bilan bellashasiz. Qisqacha: nima qayerda va tanga qanday topiladi.")],
 ["📚",T2("Биология, Химия, Задачи","Biologiya, Kimyo, Masalalar"),T2("Выберите предмет и тему: конспект, затем тест. Раздел «Задачи» — теория и решение задач. В день можно пройти до "+TLIM+" тем.","Fan va mavzuni tanlang: konspekt, so‘ng test. «Masalalar» bo‘limi — nazariya va masala yechish. Kuniga "+TLIM+" tagacha mavzu o‘tish mumkin.")],
-["🪙",T2("Как зарабатывать монеты","Tanga qanday topiladi"),T2("Монета даётся за каждый новый правильный ответ в тестах (за один и тот же вопрос — один раз). Чем больше решаете, тем больше монет и выше рейтинг.","Testlarda har bir yangi to‘g‘ri javob uchun tanga beriladi (bitta savol uchun — bir marta). Ko‘proq yechsangiz, tanga ko‘p va reyting yuqori bo‘ladi.")],
+["🪙",T2("Как зарабатывать монеты","Tanga qanday topiladi"),T2("Монета даётся за каждый новый правильный ответ в тестах (за один и тот же вопрос — один раз). Ещё монеты дают за вход каждый день: 2, 4, 6, 8, 10, и так по кругу. Пропустите день — серия начнётся заново.","Testlarda har bir yangi to‘g‘ri javob uchun tanga beriladi (bitta savol uchun — bir marta). Har kuni kirganingiz uchun ham tanga beriladi: 2, 4, 6, 8, 10 va yana boshidan. Kunni o‘tkazib yuborsangiz, seriya qaytadan boshlanadi.")],
 ["⚡",T2("Батл и Дуэль","Bellashuv va Duel"),T2("Батл: 10 вопросов, по 20 секунд на каждый; чем быстрее верный ответ, тем больше очков. В день засчитывается "+BCAP+" рейтинговых батлов. Дуэль: создайте комнату и отправьте друзьям код: у всех одни и те же вопросы (в рейтинг не идёт).","Bellashuv: 10 ta savol, har biriga 20 soniya; to‘g‘ri javob qancha tez bo‘lsa, ball shuncha ko‘p. Kuniga "+BCAP+" ta reyting bellashuvi hisoblanadi. Duel: xona yarating va do‘stlarga kod yuboring: hammaga bir xil savollar (reytingga kirmaydi).")],
 ["📝",T2("Экзамен","Imtihon"),T2("Варианты 1 (30 вопросов) и 2 (45 вопросов) на время: проверьте, готовы ли вы к настоящему тесту.","1-variant (30 savol) va 2-variant (45 savol) vaqt bilan: haqiqiy testga tayyor ekaningizni tekshiring.")],
 ["🏆",T2("Рейтинг и призы","Reyting va sovrinlar"),T2("Рейтинг за неделю, месяц и всё время. Тройка лучших недели и месяца получает монеты, особый титул и рамку аватара, а победители месяца ещё и редкую аватарку-кубок. Итоги смотрите в «Зале славы».","Hafta, oy va butun vaqt reytingi. Hafta va oyning eng yaxshi uchtaligi tanga, maxsus unvon va avatar ramkasini oladi, oy g‘oliblari esa noyob kubok-avatarni ham oladi. Natijalar «Shon-sharaf zali»da.")],
@@ -1086,7 +1129,7 @@ function tourEnd(){var o=document.getElementById("tro");if(o)o.style.display="no
 var _trHome=home;home=function(){_trHome.apply(this,arguments);if(USER&&TRU!=USER&&!(S.pin&&!unlocked())){TRU=USER;if(!S.tour)setTimeout(function(){if(!S.tour)tour(0)},400)}};
 
 /* AUTO-UPDATE CHECK */
-var APPN=2026121101,APPB="20261211e",UPDSH=false;
+var APPN=2026121101,APPB="20261211k",UPDSH=false;
 function updBar(){if(UPDSH)return;UPDSH=true;var b=document.createElement("div");b.id="updb";b.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:10001;background:#16a34a;color:#fff;border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;font-weight:800;box-shadow:0 6px 24px rgba(0,0,0,.4)";
 b.innerHTML='<span style="flex:1">'+T2("Вышла новая версия приложения","Ilovaning yangi versiyasi chiqdi")+'</span><button style="border:0;border-radius:12px;padding:8px 14px;font-weight:900;background:#fff;color:#166534" onclick="updGo()">'+T2("Обновить","Yangilash")+'</button>';document.body.appendChild(b)}
 function updGo(){try{save()}catch(e){}var u=location.href.split("#")[0].split("?")[0];location.replace(u+"?v="+Date.now())}
@@ -1107,6 +1150,116 @@ ask=function(k,i,s){
     _askSrv(k,i,s)}).catch(function(){_askSrv(k,i,s)});
    return}}
  _askSrv(k,i,s)};
+
+/* FLASHCARDS */
+var FCK=[0,1,3,7,14,30],FCS="bio",FQ=[],FP=0,FST={k:0,n:0},FSHOW=false;
+function fcQ(k,i){var o=IDX[k].o,u=(LANG=="uz"&&o.u&&o.u.pool&&o.u.pool.length==o.pool.length)?o.u.pool:o.pool;return u[i]}
+function fcId(k,i){return hs(IDX[k].o.pool[i][0])}
+function fcGet(k,i){var m=S.fc&&S.fc[k],v=m&&m[fcId(k,i)];return v===undefined?null:[Math.floor(v/1e5),v%1e5]}
+function fcSet(k,i,box,due){if(!S.fc)S.fc={};if(!S.fc[k])S.fc[k]={};S.fc[k][fcId(k,i)]=box*1e5+due}
+function fcSt(k){var o=IDX[k]&&IDX[k].o;if(!o||!o.pool)return null;var d=dayIdx(),r={n:o.pool.length,nw:0,due:0,ok:0};for(var i=0;i<r.n;i++){var g=fcGet(k,i);if(!g)r.nw++;else{if(g[1]<=d)r.due++;if(g[0]>=4)r.ok++}}return r}
+function fcKeys(sub,gi){var a=[];if(sub=="bio")CHS.forEach(function(c,j){if((c.g||0)==gi&&IDX["r"+j]&&IDX["r"+j].o.pool)a.push("r"+j)});else CHM.forEach(function(c,j){if((c.g||0)==gi&&IDX["m"+j]&&IDX["m"+j].o.pool)a.push("m"+j)});return a}
+function fcHome(){stopBoard();setAcc("tsk");CUR=fcHome;var d=dayIdx(),due=0,all=0;
+["r","m"].forEach(function(p){(p=="r"?CHS:CHM).forEach(function(c,j){var s=fcSt(p+j);if(s){all+=s.n;due+=s.due}})});
+var G=FCS=="bio"?GR.filter(function(g){return g.chs}):GRC,h='<div class="top"><button class="back" onclick="home()">'+t("‹ Назад")+'</button>'+langBar()+'</div><h1>🃏 '+T2("Карточки","Kartochkalar")+'</h1><p class="mute">'+T2("Читайте вопрос, вспоминайте ответ, затем переверните карточку. Отметьте «Знаю» или «Не знаю»: незнакомые вернутся скоро, выученные придут реже. Монеты и рейтинг тут не меняются.","Savolni o‘qing, javobni eslang, so‘ng kartochkani aylantiring. «Bilaman» yoki «Bilmayman» ni belgilang: bilmaganlar tez qaytadi, o‘zlashtirilganlar kamroq. Bu yerda tanga va reyting o‘zgarmaydi.")+'</p>';
+h+='<button class="main" onclick="fcMix()">'+T2("Повторить на сегодня","Bugungi takrorlash")+(due?' · '+due:'')+'</button>';
+h+='<div class="tabs">'+[["bio","Биология"],["chem","Химия"]].map(function(x){return'<button class="'+(FCS==x[0]?'on':'')+'" onclick="FCS=\''+x[0]+'\';fcHome()">'+t(x[1])+'</button>'}).join("")+'</div><div class="grades">';
+(FCS=="bio"?GR.map(function(g,gi){return g.chs?gi:-1}).filter(function(x){return x>=0}):GRC.map(function(g,gi){return gi})).forEach(function(gi){var g=(FCS=="bio"?GR:GRC)[gi],ks=fcKeys(FCS,gi);if(!ks.length)return;var n=0,ok=0;ks.forEach(function(k){var s=fcSt(k);n+=s.n;ok+=s.ok});
+h+='<button class="track" onclick="fcGrade('+gi+')"><b>'+g.g+t(" класс")+'</b><span class="mute">'+T2("Карточек: ","Kartochka: ")+n+' · '+T2("выучено ","o‘zlashtirildi ")+ok+'</span></button>'});
+show(h+'</div>')}
+function fcGrade(gi){setAcc("tsk");CUR=function(){fcGrade(gi)};var g=(FCS=="bio"?GR:GRC)[gi],ks=fcKeys(FCS,gi),h='<div class="top"><button class="back" onclick="fcHome()">'+t("‹ Назад")+'</button>'+langBar()+'</div><h1>'+g.g+t(" класс")+'</h1><div>';
+ks.forEach(function(k){var s=fcSt(k),o=IDX[k].o;h+='<button class="lesson" onclick="fcDeck(\''+k+'\')"><span class="dot">'+s.ok+'</span><span><b>'+ti(o)+'</b><br><span class="mute">'+T2("карточек ","kartochka ")+s.n+' · '+T2("новых ","yangi ")+s.nw+' · '+T2("повторить ","takror ")+s.due+'</span></span></button>'});
+show(h+'</div>')}
+function fcShuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+function fcDeck(k){var d=dayIdx(),o=IDX[k].o,du=[],nw=[];for(var i=0;i<o.pool.length;i++){var g=fcGet(k,i);if(!g)nw.push({k:k,i:i});else if(g[1]<=d)du.push({k:k,i:i})}
+var q=fcShuf(du).concat(fcShuf(nw)).slice(0,20);if(!q.length){q=fcShuf(o.pool.map(function(_,i){return{k:k,i:i}})).slice(0,20)}fcRun(q,k)}
+function fcMix(){var d=dayIdx(),du=[];["r","m"].forEach(function(p){(p=="r"?CHS:CHM).forEach(function(c,j){var k=p+j,o=IDX[k]&&IDX[k].o;if(!o||!o.pool)return;for(var i=0;i<o.pool.length;i++){var g=fcGet(k,i);if(g&&g[1]<=d)du.push({k:k,i:i})}})});
+var q=fcShuf(du).slice(0,20);if(!q.length){FCNONE=true;return fcHome2()}fcRun(q,"")}
+function fcHome2(){alert_=0;setAcc("tsk");CUR=fcHome2;show('<div class="top"><button class="back" onclick="fcHome()">'+t("‹ Назад")+'</button>'+langBar()+'</div><h1>🎉</h1><p>'+T2("На сегодня повторять нечего. Откройте любую главу и выучите новые карточки.","Bugun takrorlanadigan narsa yo‘q. Istalgan bobni ochib, yangi kartochkalarni o‘rganing.")+'</p><button class="main" onclick="fcHome()">'+T2("К карточкам","Kartochkalarga")+'</button>')}
+var FCNONE=false,alert_=0;
+function fcRun(q,k){FQ=q;FP=0;FST={k:0,n:0,tot:q.length};FSHOW=false;fcShow()}
+function fcShow(){setAcc("tsk");CUR=fcShow;if(FP>=FQ.length)return fcEnd();var c=FQ[FP],p=fcQ(c.k,c.i),h='<div class="top"><button class="back" onclick="fcHome()">'+t("‹ Выйти")+'</button>'+langBar()+'</div><p class="mute" style="margin-bottom:6px">'+T2("Карточка ","Kartochka ")+(FP+1)+' / '+FQ.length+'</p><div class="qprog"><i style="width:'+Math.round(FP/FQ.length*100)+'%"></i></div>';
+h+='<div class="fcc" onclick="'+(FSHOW?'':'FSHOW=true;fcShow()')+'">'+qh(p[0]);
+if(FSHOW){h+='<div class="fca"><div class="fcl">'+T2("Ответ","Javob")+'</div><div class="fcv">'+p[1]+'</div><div class="fcl" style="margin-top:10px">'+T2("Не путать с","Aralashtirmang")+'</div><div class="fcw">'+p.slice(2).join(' · ')+'</div></div>'}else h+='<div class="fch">'+T2("Нажмите, чтобы увидеть ответ","Javobni ko‘rish uchun bosing")+'</div>';
+h+='</div>';
+if(FSHOW)h+='<div class="awbt"><button class="main" style="background:#e5484d;color:#fff" onclick="fcMark(0)">'+T2("Не знаю","Bilmayman")+'</button><button class="main" onclick="fcMark(1)">'+T2("Знаю","Bilaman")+'</button></div>';
+else h+='<button class="main" onclick="FSHOW=true;fcShow()">'+T2("Показать ответ","Javobni ko‘rsatish")+'</button>';
+show(h)}
+function fcMark(ok){var c=FQ[FP],g=fcGet(c.k,c.i),d=dayIdx();
+if(ok){var b=Math.min(5,(g?g[0]:0)+1);fcSet(c.k,c.i,b,d+FCK[b]);FST.k++}
+else{fcSet(c.k,c.i,0,d);FST.n++;if(!c.again){FQ.push({k:c.k,i:c.i,again:1})}}
+save();pushSoon();FP++;FSHOW=false;fcShow()}
+function fcEnd(){CUR=fcEnd;show('<div class="top"><button class="back" onclick="fcHome()">'+t("‹ К карточкам")+'</button>'+langBar()+'</div>'+RES(FST.k,FST.k+FST.n,FST.n==0)+'<p style="text-align:center">'+T2("Знаю: ","Bilaman: ")+FST.k+' · '+T2("Не знаю: ","Bilmayman: ")+FST.n+'</p><button class="main" onclick="fcHome()">'+T2("Ещё карточки","Yana kartochka")+'</button>')}
+
+/* MY ROOM */
+var RMOPT=[];
+var RDEC=[["d1","🔬",45,"Микроскоп","Mikroskop"],["d2","🔭",60,"Телескоп","Teleskop"],["d3","🧪",30,"Пробирка","Probirka"],["d4","⚗️",38,"Колба","Kolba"],["d5","🧬",53,"Модель ДНК","DNK modeli"],["d6","🦠",30,"Микроб","Mikrob"],["d7","🌍",45,"Глобус","Globus"],["d8","📚",30,"Стопка книг","Kitoblar"],["d9","🪴",23,"Комнатное растение","Xona o‘simligi"],["d10","🌵",23,"Кактус","Kaktus"],["d11","🌻",30,"Подсолнух","Kungaboqar"],["d12","🐠",60,"Аквариумная рыбка","Akvarium baliq‘i"],["d13","🐢",75,"Черепаха","Toshbaqa"],["d14","🦋",45,"Бабочка","Kapalak"],["d15","🦖",150,"Тираннозавр","Tiranozavr"],["d16","🦕",150,"Диплодок","Diplodok"],["d17","🛰️",105,"Спутник","Sun’iy yo‘ldosh"],["d18","🧲",38,"Магнит","Magnit"],["d19","⚛️",60,"Модель атома","Atom modeli"],["d20","🎓",53,"Шапочка выпускника","Bitiruvchi qalpog‘i"],["d21","🪐",83,"Сатурн","Saturn"],["d22","🌋",120,"Вулкан","Vulqon"],["d23","💎",150,"Кристалл","Kristall"],["d24","🍄",38,"Гриб","Qo‘ziqorin"],["d25","🐙",105,"Осьминог","Sakkizoyoq"],["d26","🦉",90,"Мудрая сова","Dono boyqush"],["d27","🤖",135,"Робот-лаборант","Robot-laborant"],["d28","🧫",38,"Чашка Петри","Petri kosasi"],["d29","🫀",68,"Сердце","Yurak"],["d30","🧠",83,"Мозг","Miya"],["d31","🐚",30,"Ракушка","Chig‘anoq"],["d32","🌙",60,"Луна","Oy"],["d33","⭐",45,"Звезда","Yulduz"],["d34","🔥",68,"Огонь опыта","Tajriba olovi"],["d35","🦎",75,"Ящерица","Kaltakesak"],["d36","🕷️",53,"Паучок","O‘rgimchak"]].map(function(x){return{id:x[0],e:x[1],p:x[2],n:[x[3],x[4]]}});
+var RW=[{id:"rw1",p:38,n:["Зелёный сад","Yashil bog‘"],a:"#e1f5e3",b:"#a9d8b0",ink:"#1d4a2a",ln:"#6fb27c"},{id:"rw2",p:38,n:["Небесный","Osmon"],a:"#e4f3ff",b:"#a9d4f5",ink:"#143a5c",ln:"#6aa8de"},{id:"rw3",p:38,n:["Розовый","Pushti"],a:"#ffeef5",b:"#f6bcd3",ink:"#5a1f3a",ln:"#e58fb3"},{id:"rw4",p:53,n:["Лаванда","Lavanda"],a:"#f1ebff",b:"#cbb8f2",ink:"#35205f",ln:"#9a80d6"},{id:"rw5",p:75,n:["Лаборатория","Laboratoriya"],a:"#d9f3f1",b:"#8fd0cb",ink:"#0d4a46",ln:"#4aa8a1",bgi:"repeating-linear-gradient(0deg,rgba(255,255,255,.55) 0 2px,transparent 2px 36px),repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 2px,transparent 2px 36px)"},{id:"rw6",p:90,n:["Звёздное небо","Yulduzli osmon"],a:"#1b1f5a",b:"#0a0c2e",ink:"#f0f2ff",ln:"#3a40a0",bgi:"radial-gradient(circle,#fff 1px,transparent 1.5px) 0 0/34px 34px,radial-gradient(circle,rgba(255,255,255,.7) 1px,transparent 1.5px) 17px 17px/34px 34px"},{id:"rw7",p:75,n:["Кирпичная стена","G‘isht devor"],a:"#b5543a",b:"#8e3d29",ink:"#fff1e8",ln:"#6a2a1b",bgi:"repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 2px,transparent 2px 22px),repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 2px,transparent 2px 44px)"},{id:"rw8",p:150,n:["Золотой зал","Oltin zal"],a:"#fff3c4",b:"#e8bd4a",ink:"#4a3300",ln:"#c99a1e",bgi:"repeating-linear-gradient(45deg,rgba(255,255,255,.35) 0 6px,transparent 6px 24px)"}];
+var RF=[{id:"rf1",p:30,n:["Серый камень","Kulrang tosh"],css:"repeating-linear-gradient(90deg,#8d939c 0 58px,#7b818a 58px 60px),#8d939c"},{id:"rf2",p:45,n:["Шахматный пол","Shaxmat pol"],css:"repeating-conic-gradient(#f2f2f2 0 25%,#2b2b2b 0 50%) 0 0/48px 48px"},{id:"rf3",p:53,n:["Красный ковёр","Qizil gilam"],css:"repeating-linear-gradient(90deg,#b3262f 0 30px,#9c1f27 30px 32px),#b3262f"},{id:"rf4",p:38,n:["Зелёная трава","Yashil maysa"],css:"repeating-linear-gradient(90deg,#4caf50 0 10px,#43a047 10px 20px)"},{id:"rf5",p:68,n:["Космос","Kosmos"],css:"radial-gradient(circle,#fff 1px,transparent 1.5px) 0 0/30px 30px,#141a52"}];
+var RX=[{id:"xw",p:150,e:"🖼",n:["Ещё 3 рамки на стене","Devorga yana 3 ramka"]},{id:"xf",p:150,e:"🪜",n:["Вторая полка (+6 мест)","Ikkinchi javon (+6 joy)"]}];
+
+function rmOwn(){var pics=PIC.filter(function(x){return owns("a"+x.id)}).map(function(x){return x.id}),figs=PAV.filter(function(x){return owns("a"+x[0])}).map(function(x){return x[0]}).concat(RDEC.filter(function(x){return owns(x.id)}).map(function(x){return x.e}));return{pics:pics,figs:figs}}
+function rmN(){return{w:owns("xw")?9:6,f:owns("xf")?12:6}}
+function rmGet(){var o=rmOwn(),n=rmN();if(!S.rm){return{w:o.pics.slice(0,n.w),f:o.figs.slice(0,n.f),wp:"",fl:"",auto:1}}
+var r=S.rm,fix=function(a,own,k){a=(a||[]).slice(0,k);while(a.length<k)a.push("");return a.map(function(x){return x&&own.indexOf(x)>=0?x:""})};return{w:fix(r.w,o.pics,n.w),f:fix(r.f,o.figs,n.f),wp:r.wp&&owns(r.wp)?r.wp:"",fl:r.fl&&owns(r.fl)?r.fl:""}}
+function rmSave(r){delete r.auto;var n=rmN(),w=r.w.slice(),f=r.f.slice();while(w.length<n.w)w.push("");while(f.length<n.f)f.push("");S.rm={w:w,f:f,wp:r.wp||"",fl:r.fl||""};save();pushSoon()}
+function rmWpCol(id){var k=RW.filter(function(x){return x.id==id})[0];if(k)return{a:k.a,b:k.b,ink:k.ink,ln:k.ln,bgi:k.bgi};k=SKN.filter(function(x){return x.id==id})[0];return k?{a:k.sf,b:k.bg,ink:k.ink,ln:k.ln}:{a:"#f6e9d2",b:"#e8d1ac",ink:"#4a3520",ln:"#b99a6a"}}
+function rmHome(){stopBoard();setAcc("tsk");CUR=rmHome;if(!S.own)S.own={};var r=rmGet(),o=rmOwn(),c=rmWpCol(r.wp),h='<div class="top"><button class="back" onclick="home()">'+t("‹ Назад")+'</button>'+langBar()+'</div><h1>🏠 '+T2("Моя комната","Mening xonam")+'</h1><p class="mute">'+T2("Здесь хранятся ваши покупки. Нажмите на рамку или полку, чтобы выбрать, что повесить или поставить.","Bu yerda xaridlaringiz saqlanadi. Nimani osish yoki qo‘yishni tanlash uchun ramka yoki javonni bosing.")+'</p>';
+h+='<div class="room" style="--ra:'+c.a+';--rb:'+c.b+';--ri:'+c.ink+';--rl:'+c.ln+'"><div class="rwall"'+(c.bgi?' style="background-image:'+c.bgi+',linear-gradient('+c.a+','+c.b+')"':'')+'><div class="rlamp">💡</div><div class="rgrid">';
+for(var i=0;i<r.w.length;i++){var id=r.w[i],pc=id?picOf(id):null;h+='<button class="rfr" onclick="rmPick(\'w\','+i+')">'+(pc?picH(pc):'<span class="rplus">＋</span>')+'</button>'}
+h+='</div></div><div class="rshelf">';
+for(var j=0;j<r.f.length;j++){var e=r.f[j];if(j%6==0)h+='<div class="rfg">';h+='<button class="rfi" onclick="rmPick(\'f\','+j+')">'+(e||'<span class="rplus">＋</span>')+'</button>';if(j%6==5)h+='</div><div class="rplank"></div>'}
+h+='</div><div class="rfloor"'+(r.fl?' style="background:'+(RF.filter(function(x){return x.id==r.fl})[0]||{css:""}).css+'"':'')+'><div class="rcab"><div class="rct">'+T2("Награды","Mukofotlar")+'</div><div class="rcm">';
+var ms=MET.filter(function(x){return owns(x.id)}).map(function(x){return x.e}),aw=S.aw||{},ak=Object.keys(aw).sort(function(a,b){return +b.slice(1)-+a.slice(1)}).slice(0,6).map(function(k){return["🥇","🥈","🥉"][aw[k]-1]});
+var trs=PIC.filter(function(x){return x.z&&owns("a"+x.id)}).map(function(x){return picH(x)});
+h+=(ms.concat(ak).join(" ")||'<span class="rmute">—</span>')+'</div>'+(trs.length?'<div class="rtr">'+trs.map(function(x){return'<span>'+x+'</span>'}).join("")+'</div>':'')+'</div>';
+h+='<div class="rme"><div class="rav">'+avh(avEnc(S))+'</div><div class="rnp">'+nmh(USER,avEnc(S))+'</div></div>';
+h+='<div class="rchest"><div class="rct">'+T2("Сундук","Sandiq")+'</div><div>💡 ×'+nInv("h5")+'</div><div>⏱ ×'+nInv("tm")+'</div></div></div></div>';
+// collections
+var fr=FRM.filter(function(x){return owns(x.id)}),tt=TTL.filter(function(x){return owns(x.id)});
+h+='<h2>'+T2("Обои","Devor qog‘ozi")+'</h2><div class="rwps"><button class="rwp'+(r.wp==""?' on':'')+'" style="background:linear-gradient(#f6e9d2,#e8d1ac)" onclick="rmWall(\'\')">'+T2("Классика","Klassik")+'</button>';
+SKN.filter(function(x){return owns(x.id)}).forEach(function(x){h+='<button class="rwp'+(r.wp==x.id?' on':'')+'" style="background:linear-gradient('+x.sf+','+x.bg+');color:'+x.ink+'" onclick="rmWall(\''+x.id+'\')">'+LN(x.n)+'</button>'});
+RW.filter(function(x){return owns(x.id)}).forEach(function(x){h+='<button class="rwp'+(r.wp==x.id?' on':'')+'" style="background:linear-gradient('+x.a+','+x.b+');color:'+x.ink+'" onclick="rmWall(\''+x.id+'\')">'+LN(x.n)+'</button>'});
+h+='</div><h2>'+T2("Пол","Pol")+'</h2><div class="rwps"><button class="rwp'+(r.fl==""?' on':'')+'" style="background:#c58f55" onclick="rmFloor(\'\')">'+T2("Паркет","Parket")+'</button>';
+RF.filter(function(x){return owns(x.id)}).forEach(function(x){h+='<button class="rwp'+(r.fl==x.id?' on':'')+'" style="background:'+x.css+';color:#fff;text-shadow:0 1px 2px #000" onclick="rmFloor(\''+x.id+'\')">'+LN(x.n)+'</button>'});
+h+='</div>';
+
+h+='<h2>'+T2("Рамки и титулы","Ramkalar va unvonlar")+'</h2><div class="rcol">'+(fr.map(function(x){return'<span class="avf fr-'+x.id+'">🙂</span>'}).join("")||'')+'</div><div class="rcol">'+(tt.map(function(x){return'<span class="ttl2">'+LN(x.n)+'</span>'}).join("")||'<span class="mute">'+T2("Пока пусто. Загляните в магазин.","Hozircha bo‘sh. Do‘konga kiring.")+'</span>')+'</div>';
+h+='<button class="main" onclick="shop()">'+T2("В магазин","Do‘konga")+'</button>';show(h)}
+function rmPick(kind,idx){var r=rmGet(),o=rmOwn(),list=kind=="w"?o.pics:o.figs,cur=r[kind][idx];RMOPT=[];
+var h='<div class="awb"><div class="awh">'+(kind=="w"?T2("Что повесить?","Nimani osamiz?"):T2("Что поставить?","Nimani qo‘yamiz?"))+'</div>';
+if(!list.length)h+='<p class="mute" style="text-align:center">'+(kind=="w"?T2("У вас пока нет картинок. Купите их в магазине: «Каталог» и «Великие учёные».","Hozircha rasmlar yo‘q. Do‘konda «Katalog» va «Buyuk allomalar» bo‘limlaridan sotib oling."):T2("У вас пока нет фигурок. Купите аватарки в магазине.","Hozircha haykalchalar yo‘q. Do‘konda avatarlarni sotib oling."))+'</p>';
+h+='<div class="rpk">';list.forEach(function(id){var n=RMOPT.push(id)-1,used=r[kind].indexOf(id)>=0&&id!=cur;h+='<button class="rpi'+(id==cur?' on':'')+(used?' used':'')+'" onclick="rmSet(\''+kind+'\','+idx+','+n+')">'+(kind=="w"?picH(picOf(id)):id)+'</button>'});
+h+='</div><div class="awbt">'+(cur?'<button class="main" style="background:#e5484d;color:#fff" onclick="rmSet(\''+kind+'\','+idx+',-1)">'+T2("Убрать","Olib tashlash")+'</button>':'')+'<button class="main" style="background:var(--tsk-t);color:var(--ink)" onclick="rmClose()">'+T2("Закрыть","Yopish")+'</button></div></div>';
+var ov=document.getElementById("rmo");if(!ov){ov=document.createElement("div");ov.id="rmo";ov.className="awo";document.body.appendChild(ov)}ov.innerHTML=h;ov.style.display="flex";ov.style.alignItems="center"}
+function rmClose(){var o=document.getElementById("rmo");if(o)o.style.display="none"}
+function rmSet(kind,idx,n){var r=rmGet(),id=n<0?"":RMOPT[n];if(id){var p=r[kind].indexOf(id);if(p>=0)r[kind][p]=""}r[kind][idx]=id;rmSave(r);rmClose();rmHome()}
+function rmWall(id){var r=rmGet();r.wp=id;rmSave(r);rmHome()}
+
+function rmFloor(id){var r=rmGet();r.fl=id;rmSave(r);rmHome()}
+function rmBuy(id,price,kind){if(owns(id))return;if(wallet()<price)return shopMsg(T2("Не хватает монет.","Tangalar yetarli emas."));S.sp=(S.sp||0)+price;if(!S.own)S.own={};S.own[id]=1;
+if(kind=="w"||kind=="f"){var r=rmGet();if(kind=="w")r.wp=id;else r.fl=id;rmSave(r)}else if(kind=="d"){var o=rmOwn(),r2=rmGet(),e=RDEC.filter(function(x){return x.id==id})[0].e,k=r2.f.indexOf("");if(k>=0&&r2.f.indexOf(e)<0){r2.f[k]=e;rmSave(r2)}}save();pushSoon();shopMsg(T2("Куплено! Смотрите в «Моей комнате».","Sotib olindi! «Mening xonam»da ko‘ring."))}
+function rmEq(kind,id){var r=rmGet();if(kind=="w")r.wp=id;else r.fl=id;rmSave(r);shopMsg("")}
+function rmShop(){var r=rmGet(),h="",btn=function(own,on,p,buy,eq,un){return shBtn(own,on,p,buy,eq,un)};
+h+='<p class="mute">'+T2("Предметы для вашей комнаты. Купленное сразу появляется в «Моей комнате».","Xonangiz uchun buyumlar. Sotib olinganlar darhol «Mening xonam»da paydo bo‘ladi.")+' <a href="javascript:rmHome()">'+T2("Открыть комнату","Xonani ochish")+'</a></p>';
+h+='<h2>'+T2("Расширения","Kengaytirish")+'</h2>';RX.forEach(function(x){h+=shRow(x.e,LN(x.n),"",owns(x.id)?'<button class="shb on" disabled>'+T2("Куплено","Sotib olingan")+'</button>':'<button class="shb'+(wallet()<x.p?' dis':'')+'" onclick="rmBuy(\''+x.id+'\','+x.p+',\'x\')">'+x.p+' <span class="coin" style="width:1em;height:1em"></span></button>')});
+h+='<h2>'+T2("Обои","Devor qog‘ozi")+'</h2>';RW.forEach(function(x){h+=shRow('<span class="sw" style="background:linear-gradient(135deg,'+x.a+' 50%,'+x.b+' 50%);box-shadow:inset 0 0 0 2px '+x.ln+'"></span>',LN(x.n),"",btn(owns(x.id),r.wp==x.id,x.p,"rmBuy('"+x.id+"',"+x.p+",'w')","rmEq('w','"+x.id+"')","rmEq('w','')"))});
+h+='<h2>'+T2("Полы","Pollar")+'</h2>';RF.forEach(function(x){h+=shRow('<span class="sw" style="background:'+x.css+'"></span>',LN(x.n),"",btn(owns(x.id),r.fl==x.id,x.p,"rmBuy('"+x.id+"',"+x.p+",'f')","rmEq('f','"+x.id+"')","rmEq('f','')"))});
+h+='<h2>'+T2("Предметы на полку","Javonga buyumlar")+'</h2>';RDEC.forEach(function(x){h+=shRow(x.e,LN(x.n),"",owns(x.id)?'<button class="shb on" disabled>'+T2("Куплено","Sotib olingan")+'</button>':'<button class="shb'+(wallet()<x.p?' dis':'')+'" onclick="rmBuy(\''+x.id+'\','+x.p+',\'d\')">'+x.p+' <span class="coin" style="width:1em;height:1em"></span></button>')});
+return h}
+
+/* DAILY LOGIN BONUS */
+var DLU="";
+function dlDay(){if(!SHEET_URL)return Promise.resolve(dayIdx());return sheetQ("a=day").then(function(r){return r&&typeof r.d=="number"&&r.d>19000?r.d:dayIdx()}).catch(function(){return dayIdx()})}
+function dailyCheck(){if(!USER||!S||(S.pin&&!unlocked()))return;dlDay().then(function(d){var ls=S.ls||{d:0,n:0};if(ls.d>=d)return;var n=(ls.d==d-1)?(ls.n%5)+1:1,c=n*2;
+S.dw=(S.dw||0)+c;S.ls={d:d,n:n};save();pushSoon();dlModal(n,c)})}
+function dlModal(n,c){var h='<div class="awb tra"><div class="tre">🎁</div><div class="awh">'+T2("Ежедневный бонус","Kunlik bonus")+'</div><p class="trp"><b>+'+c+' '+T2("монет","tanga")+'</b><br>'+(n==1?T2("Первый день. Заходите каждый день: бонус растёт!","Birinchi kun. Har kuni kiring: bonus oshadi!"):T2("Дней подряд: ","Ketma-ket kunlar: ")+n)+'</p><div class="dlr">';
+for(var i=1;i<=5;i++)h+='<div class="dlt'+(i<n?' past':i==n?' now':'')+'"><small>'+T2("день ","kun ")+i+'</small><b>'+(i<n?'✓':'+'+i*2)+'</b></div>';
+h+='</div><p class="mute" style="font-size:13px;margin:8px 0">'+(n<5?T2("Завтра: +"+(n+1)*2+" монет.","Ertaga: +"+(n+1)*2+" tanga."):T2("Завтра серия начнётся заново: +2 монеты.","Ertaga seriya qaytadan boshlanadi: +2 tanga."))+' '+T2("Пропустите день, и серия обнулится.","Kunni o‘tkazib yuborsangiz, seriya yangilanadi.")+'</p><div class="awbt"><button class="main" onclick="dlClose()">'+T2("Отлично!","Ajoyib!")+'</button></div></div>';
+var o=document.getElementById("dlo");if(!o){o=document.createElement("div");o.id="dlo";o.className="awo";o.style.zIndex=10002;document.body.appendChild(o)}o.innerHTML=h;o.style.display="flex";o.style.alignItems="center";try{confetti()}catch(e){}}
+function dlClose(){var o=document.getElementById("dlo");if(o)o.style.display="none";if(CUR===home)home()}
+var _dlHome=home;home=function(){_dlHome.apply(this,arguments);if(USER&&DLU!=USER&&!(S.pin&&!unlocked())){DLU=USER;if(S.tour)setTimeout(dailyCheck,500)}};
+var _tourEnd=tourEnd;tourEnd=function(){_tourEnd.apply(this,arguments);setTimeout(dailyCheck,300)};
 
 var LASTRAW=null;try{LASTRAW=localStorage.getItem("bc-last:"+(localStorage.getItem("bc-user")||""))}catch(e){}
 function restoreLast(){try{if(!USER)return;var o=JSON.parse(LASTRAW||"null");if(!o||!o.f||o.f=="home"||Date.now()-o.t>12*3600*1000)return;if(S.pin&&!unlocked())return;var f=window[o.f];if(typeof f=="function"&&(PLAIN.indexOf(o.f)>=0||["lesson","grade","cgrade","duelRoom"].indexOf(o.f)>=0))f(o.a===null?undefined:o.a)}catch(e){}}
