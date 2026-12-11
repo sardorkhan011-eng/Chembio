@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head><!--BUILD:20261211a-->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chemistry and Biology by Sardorbek Sobirov</title>
@@ -1081,6 +1081,17 @@ var dots="";for(var k=0;k<n;k++)dots+='<span class="trd'+(k==i?' on':'')+'"></sp
 o.innerHTML='<div class="awb tra"><div class="tre">'+x[0]+'</div><div class="awh">'+x[1]+'</div><p class="trp">'+x[2]+'</p><div class="trds">'+dots+'</div><div class="awbt">'+(i>0?'<button class="main" style="background:var(--tsk-t);color:var(--ink)" onclick="tour('+(i-1)+')">'+T2("Назад","Orqaga")+'</button>':'')+(i<n-1?'<button class="main" onclick="tour('+(i+1)+')">'+T2("Далее","Keyingi")+'</button>':'<button class="main" onclick="tourEnd()">'+T2("Начать!","Boshlash!")+'</button>')+'</div>'+(i<n-1?'<div style="text-align:center;margin-top:8px"><a class="mute" href="javascript:void 0" onclick="tourEnd()">'+T2("Пропустить","O‘tkazib yuborish")+'</a></div>':'')+'</div>';o.style.display="flex";o.style.alignItems="center"}
 function tourEnd(){var o=document.getElementById("tro");if(o)o.style.display="none";if(USER&&!S.tour){S.tour=1;save();pushSoon()}}
 var _trHome=home;home=function(){_trHome.apply(this,arguments);if(USER&&TRU!=USER&&!(S.pin&&!unlocked())){TRU=USER;if(!S.tour)setTimeout(function(){if(!S.tour)tour(0)},400)}};
+
+/* AUTO-UPDATE CHECK */
+var APPB="20261211a",UPDSH=false;
+function updBar(){if(UPDSH)return;UPDSH=true;var b=document.createElement("div");b.id="updb";b.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:10001;background:#16a34a;color:#fff;border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;font-weight:800;box-shadow:0 6px 24px rgba(0,0,0,.4)";
+b.innerHTML='<span style="flex:1">'+T2("Вышла новая версия приложения","Ilovaning yangi versiyasi chiqdi")+'</span><button style="border:0;border-radius:12px;padding:8px 14px;font-weight:900;background:#fff;color:#166534" onclick="updGo()">'+T2("Обновить","Yangilash")+'</button>';document.body.appendChild(b)}
+function updGo(){try{save()}catch(e){}var u=location.href.split("#")[0].split("?")[0];location.replace(u+"?v="+Date.now())}
+function updCheck(){if(!/^https?:/.test(location.protocol))return;var u=location.href.split("#")[0].split("?")[0];
+fetch(u+"?c="+Date.now(),{cache:"no-store"}).then(function(r){var rd=r.body&&r.body.getReader?r.body.getReader():null;if(!rd){return}var dec=new TextDecoder(),acc="";
+function step(){return rd.read().then(function(x){if(x.value)acc+=dec.decode(x.value,{stream:true});var m=acc.match(/BUILD:(\w+)/);if(m){rd.cancel();return m[1]}if(x.done||acc.length>20000){rd.cancel();return null}return step()})}
+return step()}).then(function(v){if(v&&v!=APPB)updBar()}).catch(function(){})}
+setTimeout(updCheck,4000);document.addEventListener("visibilitychange",function(){if(!document.hidden)updCheck()});
 
 var LASTRAW=null;try{LASTRAW=localStorage.getItem("bc-last:"+(localStorage.getItem("bc-user")||""))}catch(e){}
 function restoreLast(){try{if(!USER)return;var o=JSON.parse(LASTRAW||"null");if(!o||!o.f||o.f=="home"||Date.now()-o.t>12*3600*1000)return;if(S.pin&&!unlocked())return;var f=window[o.f];if(typeof f=="function"&&(PLAIN.indexOf(o.f)>=0||["lesson","grade","cgrade","duelRoom"].indexOf(o.f)>=0))f(o.a===null?undefined:o.a)}catch(e){}}
