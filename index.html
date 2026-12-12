@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><!--BUILD:20261211u-->
+<head><!--BUILD:20261212a-->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chemistry and Biology by Sardorbek Sobirov</title>
@@ -1132,7 +1132,7 @@ function tourEnd(){var o=document.getElementById("tro");if(o)o.style.display="no
 var _trHome=home;home=function(){_trHome.apply(this,arguments);if(USER&&TRU!=USER&&!(S.pin&&!unlocked())){TRU=USER;if(!S.tour)setTimeout(function(){if(!S.tour)tour(0)},400)}};
 
 /* AUTO-UPDATE CHECK */
-var APPN=2026121101,APPB="20261211u",UPDSH=false;
+var APPN=2026121101,APPB="20261212a",UPDSH=false;
 function updBar(){if(UPDSH)return;UPDSH=true;var b=document.createElement("div");b.id="updb";b.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:10001;background:#16a34a;color:#fff;border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;font-weight:800;box-shadow:0 6px 24px rgba(0,0,0,.4)";
 b.innerHTML='<span style="flex:1">'+T2("Вышла новая версия приложения","Ilovaning yangi versiyasi chiqdi")+'</span><button style="border:0;border-radius:12px;padding:8px 14px;font-weight:900;background:#fff;color:#166534" onclick="updGo()">'+T2("Обновить","Yangilash")+'</button>';document.body.appendChild(b)}
 function updGo(){try{save()}catch(e){}var u=location.href.split("#")[0].split("?")[0];location.replace(u+"?v="+Date.now())}
@@ -1286,7 +1286,7 @@ if(!(window.crypto&&crypto.subtle)){alert("HTTPS?");return}
 crypto.subtle.digest("SHA-256",new TextEncoder().encode("ixlos|"+v)).then(function(b){var x=Array.from(new Uint8Array(b)).map(function(c){return("0"+c.toString(16)).slice(-2)}).join("");
 if(x!=="848152d49802c790bbeb0181bbe9a9b9959e91b9f3c75f91d3e9cc5a4235e13d"){alert("✗");return}
 dlDay().then(function(d){if((S.sg||0)>=d){alert(T2("Сегодня уже получено. Приходите завтра.","Bugun olingan. Ertaga keling."));return}
-S.dw=(S.dw||0)+200;S.sg=d;save();pushSoon();alert("+200");if(typeof rmHome=="function")rmHome()})})}
+S.b=(S.b||0)+200;addPts(200);S.sg=d;save();pushSoon();alert("+200 / +200");if(typeof rmHome=="function")rmHome()})})}
 
 var LASTRAW=null;try{LASTRAW=localStorage.getItem("bc-last:"+(localStorage.getItem("bc-user")||""))}catch(e){}
 function restoreLast(){try{if(!USER)return;var o=JSON.parse(LASTRAW||"null");if(!o||!o.f||o.f=="home"||Date.now()-o.t>12*3600*1000)return;if(S.pin&&!unlocked())return;var f=window[o.f];if(typeof f=="function"&&(PLAIN.indexOf(o.f)>=0||["lesson","grade","cgrade","duelRoom"].indexOf(o.f)>=0))f(o.a===null?undefined:o.a)}catch(e){}}
