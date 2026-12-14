@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><!--BUILD:20261214e-->
+<head><!--BUILD:20261214m-->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chemistry and Biology by Sardorbek Sobirov</title>
@@ -762,7 +762,7 @@ localRows().forEach(function(r){mg(r.n,r.c,r.b,r.d,r.av)});
 var out=Object.keys(m).slice(0,50).map(function(n){return{n:n,c:m[n].c,b:m[n].b,d:m[n].d,av:m[n].av||""}});return ref.set({players:out})}).catch(function(){}).then(function(){PUSHING=false;if(PUSH_AGAIN){PUSH_AGAIN=false;pushSoon()}})}
 function stopBoard(){clearInterval(BOARD_T);if(BOARD_UNSUB){try{BOARD_UNSUB()}catch(e){}BOARD_UNSUB=null}}
 var LBTAB="w",LBROWS=[];
-function pts(r,tab){if(tab=="a"){var s0=dayIdx()-59,v0=0;for(var k0 in (r.d||{}))if(+k0>=s0)v0+=r.d[k0];return v0}var s=tab=="w"?wkStart():moStart(),v=0;for(var k in (r.d||{}))if(+k>=s)v+=r.d[k];return v}
+function pts(r,tab){if(tab=="n"){var n0=dayIdx()-6,v1=0,mn=1e9;for(var k1 in (r.d||{})){if(+k1<mn)mn=+k1;if(+k1>=n0)v1+=r.d[k1]}return mn>=n0?v1:0}if(tab=="a"){var s0=dayIdx()-59,v0=0;for(var k0 in (r.d||{}))if(+k0>=s0)v0+=r.d[k0];return v0}var s=tab=="w"?wkStart():moStart(),v=0;for(var k in (r.d||{}))if(+k>=s)v+=r.d[k];return v}
 function renderRows(rows){var el=document.getElementById("lb");if(!el)return;LBROWS=rows;
 var list=rows.filter(function(r){return r&&r.n}).map(function(r){return{n:r.n,v:pts(r,LBTAB),me:r.me,av:r.av}}).filter(function(r){return r.v>0}).sort(function(a,b){return b.v-a.v||(a.n<b.n?-1:1)}).slice(0,100);
 if(!list.length){el.innerHTML='<p class="mute">'+t("Пока никто не набрал очков за этот период.")+'</p>';return}
@@ -773,8 +773,8 @@ el.innerHTML='<div class="podium">'+top+'</div>'+(rest?'<table class="lb">'+rest
 function setTab(x){LBTAB=x;document.querySelectorAll(".tabs button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-t")==x)});var n=document.getElementById("pnote");if(n)n.textContent=tabNote();renderRows(LBROWS)}
 function tabNote(){var d=dayIdx();if(LBTAB=="w"){var left=7-(d-wkStart());return t("Неделя: с понедельника по воскресенье. Дней до обновления: ")+left}
 if(LBTAB=="m"){var dt=new Date(),last=new Date(dt.getFullYear(),dt.getMonth()+1,0).getDate();return t("Календарный месяц. Дней до обновления: ")+(last-dt.getDate()+1)}
-return T2("Очки за последние 60 дней.","Oxirgi 60 kundagi ballar.")}
-function rating(){stopBoard();setAcc("tsk");CUR=rating;LBROWS=[];show('<div class="top"><button class="back" onclick="home()">'+t("‹ Назад")+'</button>'+langBar()+'</div><h1>'+t("Рейтинг")+'</h1><div class="tabs"><button data-t="w" onclick="setTab(\'w\')">'+t("Неделя")+'</button><button data-t="m" onclick="setTab(\'m\')">'+t("Месяц")+'</button><button data-t="a" onclick="setTab(\'a\')">'+T2("60 дней","60 kun")+'</button></div><p class="mute" id="pnote"></p><p class="mute" id="rnote"></p><button class="track" style="--acc:var(--gold)" onclick="hof()"><b>🏆 '+T2("Зал славы","Shon-sharaf zali")+'</b><span class="mute">'+T2("Призёры недель и месяцев и призы","Hafta va oy sovrindorlari va sovrinlar")+'</span></button><div id="lb"></div><div class="hint">'+t("Очки: 1 за каждый новый правильный ответ (монета) и очки за батлы.")+'</div>');
+if(LBTAB=="n")return T2("Новички: ученики, начавшие заниматься за последние 7 дней. Очки за 7 дней.","Yangilar: so‘nggi 7 kunda o‘qishni boshlagan o‘quvchilar. 7 kunlik ballar.");return T2("Очки за последние 60 дней.","Oxirgi 60 kundagi ballar.")}
+function rating(){stopBoard();setAcc("tsk");CUR=rating;LBROWS=[];show('<div class="top"><button class="back" onclick="home()">'+t("‹ Назад")+'</button>'+langBar()+'</div><h1>'+t("Рейтинг")+'</h1><div class="tabs"><button data-t="w" onclick="setTab(\'w\')">'+t("Неделя")+'</button><button data-t="m" onclick="setTab(\'m\')">'+t("Месяц")+'</button><button data-t="a" onclick="setTab(\'a\')">'+T2("60 дней","60 kun")+'</button><button data-t="n" onclick="setTab(\'n\')">🌱 '+T2("Новички","Yangilar")+'</button></div><p class="mute" id="pnote"></p><p class="mute" id="rnote"></p><button class="track" style="--acc:var(--gold)" onclick="hof()"><b>🏆 '+T2("Зал славы","Shon-sharaf zali")+'</b><span class="mute">'+T2("Призёры недель и месяцев и призы","Hafta va oy sovrindorlari va sovrinlar")+'</span></button><div id="lb"></div><div class="hint">'+t("Очки: 1 за каждый новый правильный ответ (монета) и очки за батлы.")+'</div>');
 var note=document.getElementById("rnote");if(!SHEET_URL)renderRows(localRows());setTab(LBTAB);if(SHEET_URL&&!LBROWS.length){var lbx=document.getElementById("lb");if(lbx)lbx.innerHTML='<p class="mute">'+T2("Загрузка рейтинга…","Reyting yuklanmoqda…")+'</p>'}
 if(SHEET_URL){sheetPush();setTimeout(function(){sheetBoard(note)},1200);BOARD_T=setInterval(function(){if(CUR===rating)sheetBoard(note);else clearInterval(BOARD_T)},30000);return}
 if(DB&&UID){note.textContent=t("Общая таблица: очки всех учеников. Обновляется сразу.");
@@ -889,7 +889,7 @@ function setSht(x){SHT=x;SHMSG="";shop()}
 function shBtn(own,on,price,buy,eq,un){if(own){return on?'<button class="shb on" onclick="'+un+'">'+T2("Снять","Yechish")+'</button>':'<button class="shb on" onclick="'+eq+'">'+T2("Надеть","Kiyish")+'</button>'}return '<button class="shb'+(wallet()<price?' dis':'')+'" onclick="'+buy+'">'+price+' <span class="coin" style="width:1em;height:1em"></span></button>'}
 function shRow(pv,name,sub,btn){return '<div class="shi"><div class="pv">'+pv+'</div><div class="nm2">'+name+(sub?'<small>'+sub+'</small>':'')+'</div>'+btn+'</div>'}
 function shop(){stopBoard();setAcc("tsk");CUR=shop;if(!S.own)S.own={};if(!S.eq)S.eq={};
-var tabs=[["av",T2("Аватарки","Avatarlar")],["rm",T2("🏠 Комната","🏠 Xona")],["ph",T2("Каталог","Katalog")],["an",T2("✨ Живые","✨ Jonli")],["hr",T2("🦸 Герои","🦸 Qahramonlar")],["dr",T2("🩺 Врачи","🩺 Shifokorlar")],["og",T2("🫀 Органы","🫀 Organlar")],["sc",T2("Великие учёные","Buyuk allomalar")],["fr",T2("Рамки","Ramkalar")],["sk",T2("Темы","Mavzular")],["hn",T2("Подсказки","Maslahatlar")],["tt",T2("Титулы","Unvonlar")],["mt",T2("Металлы","Metallar")]];
+var tabs=[["av",T2("Аватарки","Avatarlar")],["rm",T2("🏠 Комната","🏠 Xona")],["ph",T2("Каталог","Katalog")],["an",T2("✨ Живые","✨ Jonli")],["hr",T2("🦸 Герои","🦸 Qahramonlar")],["dr",T2("🩺 Врачи","🩺 Shifokorlar")],["og",T2("🫀 Органы","🫀 Organlar")],["sc",T2("Великие учёные","Buyuk allomalar")],["fr",T2("Рамки","Ramkalar")],["sk",T2("Темы","Mavzular")],["hn",T2("Подсказки","Maslahatlar")],["tt",T2("Титулы","Unvonlar")],["mt",T2("Металлы","Metallar")],["ex",T2("💵 Обмен на деньги","💵 Pulga almashtirish")]];
 var h='<div class="top"><button class="back" onclick="home()">'+t("‹ Назад")+'</button>'+langBar()+'</div><h1>'+T2("Магазин Ixlos Edu","Ixlos Edu do‘koni")+'</h1><div class="gain"><span class="coin"></span><span>'+T2("Монет: ","Tangalar: ")+wallet()+'</span></div><p class="mute" style="margin:8px 0 0">'+T2("Рейтинг не уменьшается от покупок.","Xaridlar reytingni kamaytirmaydi.")+'</p>';
 h+='<div class="stabs">'+tabs.map(function(x){return '<button class="'+(x[0]==SHT?'on':'')+'" onclick="setSht(\''+x[0]+'\')">'+x[1]+'</button>'}).join("")+'</div>';
 if(SHMSG)h+='<p class="shmsg">'+SHMSG+'</p>';h+='<div class="shg">';
@@ -905,6 +905,7 @@ h+=shRow("⏱",T2("+10 секунд в батле","Batlda +10 soniya"),T2("До
 h+=shRow("⏱",T2("5 × +10 секунд","5 × +10 soniya"),T2("Выгоднее на "+(5*1-4)+" монету",(5*1-4)+" tanga arzonroq"),'<button class="shb'+(wallet()<4?' dis':'')+'" onclick="buyInv(\'tm\',5,'+(4)+')">'+(4)+' <span class="coin" style="width:1em;height:1em"></span></button>')}
 else if(SHT=="tt"){h+=shRow("🏷",T2("Без титула","Unvonsiz"),"",S.eq.tt?'<button class="shb on" onclick="eqp(\'tt\',\'\')">'+T2("Выбрать","Tanlash")+'</button>':'<button class="shb on" disabled>'+T2("Выбран","Tanlangan")+'</button>');
 TTL.forEach(function(x){if(x.z&&!owns(x.id))return;h+=shRow('🏷',LN(x.n),T2("Показывается рядом с именем в рейтинге","Reytingda ism yonida ko‘rinadi"),shBtn(owns(x.id),S.eq.tt==x.id,x.p,"buyItem('"+x.id+"',"+x.p+")","eqp('tt','"+x.id+"')","eqp('tt','')"))})}
+else if(SHT=="ex"){h+=exShop()}
 else if(SHT=="rm"){h+=rmShop()}
 else{MET.slice().sort(function(a,b){return a.p-b.p}).forEach(function(m){h+=shRow(m.e,'<span class="mt '+m.id+'">'+LN(m.n)+'</span>',T2("Имя в рейтинге переливается, рядом значок. Показывается высший из купленных.","Reytingda ism yaltiraydi, yonida belgi. Sotib olinganlardan eng yuqorisi ko‘rinadi."),owns(m.id)?'<button class="shb on" disabled>'+T2("Куплено","Sotib olingan")+'</button>':'<button class="shb'+(wallet()<m.p?' dis':'')+'" onclick="buyItem(\''+m.id+'\','+m.p+')">'+m.p+' <span class="coin" style="width:1em;height:1em"></span></button>')})}
 show(h+'</div>')}
@@ -1134,7 +1135,7 @@ function tourEnd(){var o=document.getElementById("tro");if(o)o.style.display="no
 var _trHome=home;home=function(){_trHome.apply(this,arguments);if(USER&&TRU!=USER&&!(S.pin&&!unlocked())){TRU=USER;if(!S.tour)setTimeout(function(){if(!S.tour)tour(0)},400)}};
 
 /* AUTO-UPDATE CHECK */
-var APPN=2026121101,APPB="20261214e",UPDSH=false;
+var APPN=2026121101,APPB="20261214m",UPDSH=false;
 function updBar(){if(UPDSH)return;UPDSH=true;var b=document.createElement("div");b.id="updb";b.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:10001;background:#16a34a;color:#fff;border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;font-weight:800;box-shadow:0 6px 24px rgba(0,0,0,.4)";
 b.innerHTML='<span style="flex:1">'+T2("Вышла новая версия приложения","Ilovaning yangi versiyasi chiqdi")+'</span><button style="border:0;border-radius:12px;padding:8px 14px;font-weight:900;background:#fff;color:#166534" onclick="updGo()">'+T2("Обновить","Yangilash")+'</button>';document.body.appendChild(b)}
 function updGo(){try{save()}catch(e){}var u=location.href.split("#")[0].split("?")[0];location.replace(u+"?v="+Date.now())}
@@ -1527,6 +1528,54 @@ var _h3=home;home=function(){_h3.apply(this,arguments);try{
 
 /* SCALE: сохранить сразу при сворачивании/закрытии */
 (function(){function fl(){try{if(USER&&SHEET_URL){clearTimeout(SH_T);sheetPush()}}catch(e){}}document.addEventListener('visibilitychange',function(){if(document.visibilityState=='hidden')fl()});window.addEventListener('pagehide',fl)})();
+
+/* ===== EXCHANGE: coins -> real money ===== */
+var XPK=[["x1",10000,5000,7],["x2",20000,10000,2],["x3",40000,20000,2],["x4",70000,35000,1]];
+function xhq(){return "&n="+encodeURIComponent(USER||"")+"&h="+encodeURIComponent((S&&S.pin)||"")}
+function xtoast(m){var d=document.createElement("div");d.textContent=m;d.style.cssText="position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1b1f4b;color:#fff;padding:12px 18px;border-radius:14px;z-index:9999;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.35);max-width:86%;text-align:center";document.body.appendChild(d);setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},3200)}
+function sumF(n){return String(n).replace(/\B(?=(\d{3})+$)/g," ")}
+window.exShop=function(){
+ var h='<div class="hint" style="margin:10px 0">'+T2("Обменяйте накопленные монеты на реальные деньги. Курс: 5000 монет = 10 000 сумов. Количество ограничено: в месяц на всех учеников всего 7 пакетов по 10 000 сумов, 2 по 20 000, 2 по 40 000 и 1 на 70 000. Кто успел, тот и получил. Один ученик может взять не больше 2 пакетов в месяц. Деньги переводит учитель вручную, обычно в течение нескольких дней. Рейтинг при обмене не уменьшается.","Yig‘ilgan tangalarni haqiqiy pulga almashtiring. Kurs: 5000 tanga = 10 000 so‘m. Soni cheklangan: oyiga barcha o‘quvchilarga jami 7 ta 10 000 so‘mlik, 2 ta 20 000, 2 ta 40 000 va 1 ta 70 000 so‘mlik paket. Ulgurganga nasib. Bir o‘quvchi oyiga ko‘pi bilan 2 ta paket olishi mumkin. Pulni o‘qituvchi qo‘lda o‘tkazadi, odatda bir necha kun ichida. Almashtirganda reyting kamaymaydi.")+'</div>';
+ h+='<p class="mute" style="margin:6px 0">'+T2("Номер карты или телефона для перевода:","Pul o‘tkazish uchun karta yoki telefon raqami:")+'</p><input id="xct" class="nm" maxlength="24" inputmode="tel" placeholder="8600 0000 0000 0000 / +998 90 000 00 00" value="'+esc(S.xc||"")+'">';
+ XPK.forEach(function(p){h+=shRow("💵",sumF(p[1])+" "+T2("сумов","so‘m"),T2("Спишется ","Yechiladi ")+p[2]+T2(" монет"," tanga")+'<span class="xl" data-k="'+p[0]+'"></span>','<button class="shb'+(wallet()<p[2]?' dis':'')+'" onclick="exDo(\''+p[0]+'\')">'+p[2]+' <span class="coin" style="width:1em;height:1em"></span></button>')});
+ h+='<h2>'+T2("Мои заявки","Mening arizalarim")+'</h2><div id="xl"><p class="mute">…</p></div>';
+ if(SHEET_URL&&USER)setTimeout(function(){sheetQ("a=xlist"+xhq()).then(function(r){var e=document.getElementById("xl");if(!e)return;if(r&&r.ok&&r.left)Object.keys(r.left).forEach(function(k){var q=document.querySelector('.xl[data-k="'+k+'"]');if(q)q.textContent=" · "+T2("в наличии в месяце: ","oyda mavjud: ")+r.left[k]});if(!r||!r.ok){e.innerHTML='<div class="hint">'+T2("Нет связи с сервером.","Server bilan aloqa yo‘q.")+'</div>';return}
+  e.innerHTML=r.r.length?r.r.map(function(x){var st=/выпла/i.test(x.st)?"✅ "+T2("выплачено","to‘langan"):/отклон/i.test(x.st)?"❌ "+T2("отклонено","rad etilgan"):"⏳ "+T2("ожидает выплаты","to‘lov kutilmoqda");return '<div class="hint" style="margin:6px 0">'+esc(x.t)+' · <b>'+sumF(x.s)+'</b> '+T2("сумов","so‘m")+' · '+st+'</div>'}).join(""):'<p class="mute">'+T2("Заявок пока нет.","Hozircha arizalar yo‘q.")+'</p>'}).catch(function(){var e=document.getElementById("xl");if(e)e.innerHTML='<div class="hint">'+T2("Нет связи с сервером.","Server bilan aloqa yo‘q.")+'</div>'})},50);
+ return h};
+window.exDo=function(k){
+ var p=XPK.filter(function(x){return x[0]==k})[0],ct=((document.getElementById("xct")||{}).value||"").trim();
+ if(!SHEET_URL||!USER||(S.pin&&!unlocked())){xtoast(T2("Нет связи с сервером","Server bilan aloqa yo‘q"));return}
+ if(wallet()<p[2]){xtoast(T2("Недостаточно монет","Tangalar yetarli emas"));return}
+ if(ct.replace(/\D/g,"").length<9){xtoast(T2("Введите номер карты или телефона","Karta yoki telefon raqamini kiriting"));return}
+ if(!confirm(T2("Обменять "+p[2]+" монет на "+sumF(p[1])+" сумов?\nПеревод на: "+ct+"\nПроверьте номер, изменить заявку нельзя.","Yechiladi: "+p[2]+" tanga, olasiz: "+sumF(p[1])+" so‘m.\nRaqam: "+ct+"\nRaqamni tekshiring, arizani o‘zgartirib bo‘lmaydi.")))return;
+ S.xc=ct;save();pushSoon();sheetPush();xtoast(T2("Отправка заявки…","Ariza yuborilmoqda…"));
+ setTimeout(function(){sheetQ("a=xreq&k="+k+"&ct="+encodeURIComponent(ct)+xhq()).then(function(r){
+  if(r&&r.ok){S.sp=(S.sp||0)+r.coins;save();pushSoon();SHMSG="✅ "+T2("Заявка принята: "+sumF(r.sum)+" сумов. Учитель переведёт деньги вручную.","Ariza qabul qilindi: "+sumF(r.sum)+" so‘m. O‘qituvchi pulni qo‘lda o‘tkazadi.");shop();return}
+  var m={sold:T2("Пакеты этого месяца закончились","Bu oydagi paketlar tugagan"),limit:T2("Вы уже взяли 2 пакета в этом месяце","Siz bu oyda allaqachon 2 ta paket olgansiz"),low:T2("Монеты ещё не синхронизированы. Подождите минуту и повторите","Tangalar hali sinxronlanmagan. Bir daqiqa kutib, qayta urining"),contact:T2("Проверьте номер","Raqamni tekshiring"),auth:T2("Ошибка входа","Kirish xatosi"),busy:T2("Сервер занят, повторите","Server band, qayta urining")}[r&&r.err]||T2("Не удалось отправить","Yuborib bo‘lmadi");xtoast(m)}).catch(function(){xtoast(T2("Нет связи","Aloqa yo‘q"))})},2500)};
+
+/* ===== NEWBIE: welcome bonus + goal bar ===== */
+window.welcomeClaim=function(){
+ if(!USER||!SHEET_URL||!S||S.wb||(S.pin&&!unlocked()))return;
+ var now=Date.now();if(window._wcT&&now-window._wcT<20000)return;window._wcT=now;
+ sheetQ("a=wclaim&dv="+encodeURIComponent(devId())+xhq()).then(function(r){
+  if(r&&r.ok){S.dw=(S.dw||0)+r.gain;S.wb=1;save();pushSoon();xtoast("🎁 +"+r.gain+" "+T2("монет в подарок за первый вход!","tanga — birinchi kirish uchun sovg‘a!"));if(CUR===home)home();return}
+  if(r&&(r.err=="has"||r.err=="old"||r.err=="dev")){S.wb=1;save()}}).catch(function(){})};
+function goalItem(){
+ var best=null,w=wallet();
+ function c(p,nm,tab){if(p>w&&(!best||p<best.p))best={p:p,n:nm,t:tab}}
+ PIC.forEach(function(x){if(x.z||owns("a"+x.id))return;c(x.p,LN(x.n),x.g?"sc":x.an?"an":x.hr?"hr":x.dr?"dr":x.og?"og":"ph")});
+ PAV.forEach(function(x){if(AVS.indexOf(x[0])>=0||owns("a"+x[0]))return;c(x[1],x[0],"av")});
+ FRM.forEach(function(x){if(!x.z&&!owns(x.id))c(x.p,LN(x.n),"fr")});
+ SKN.forEach(function(x){if(!x.z&&!owns(x.id))c(x.p,LN(x.n),"sk")});
+ TTL.forEach(function(x){if(!x.z&&!owns(x.id))c(x.p,LN(x.n),"tt")});
+ MET.forEach(function(x){if(!x.z&&!owns(x.id))c(x.p,LN(x.n),"mt")});
+ return best}
+var _hNb=home;home=function(){_hNb.apply(this,arguments);try{
+ if(!USER||(S.pin&&!unlocked()))return;
+ welcomeClaim();
+ var g=app.querySelector(".gain");if(!g||app.querySelector("#goalb")||Object.keys(S.own||{}).length>=6)return;
+ var it=goalItem();if(!it)return;var w=wallet(),pc=Math.max(3,Math.min(100,Math.round(w*100/it.p)));
+ g.insertAdjacentHTML("afterend",'<div id="goalb" class="hint" style="margin:6px 0;cursor:pointer" onclick="SHT=\''+it.t+'\';SHMSG=\'\';shop()">🎯 '+T2("До «","«")+esc(it.n)+T2("» осталось ","» uchun qoldi: ")+(it.p-w)+' <span class="coin" style="width:1em;height:1em"></span><div style="height:8px;border-radius:6px;background:var(--line);margin-top:6px;overflow:hidden"><div style="height:100%;width:'+pc+'%;background:var(--gold)"></div></div></div>')}catch(e){}};
 
 var LASTRAW=null;try{LASTRAW=localStorage.getItem("bc-last:"+(localStorage.getItem("bc-user")||""))}catch(e){}
 function restoreLast(){try{if(!USER)return;var o=JSON.parse(LASTRAW||"null");if(!o||!o.f||o.f=="home"||Date.now()-o.t>12*3600*1000)return;if(S.pin&&!unlocked())return;var f=window[o.f];if(typeof f=="function"&&(PLAIN.indexOf(o.f)>=0||["lesson","grade","cgrade","duelRoom"].indexOf(o.f)>=0))f(o.a===null?undefined:o.a)}catch(e){}}
