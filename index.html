@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><!--BUILD:20261214m-->
+<head><!--BUILD:20261214n-->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chemistry and Biology by Sardorbek Sobirov</title>
@@ -1135,7 +1135,7 @@ function tourEnd(){var o=document.getElementById("tro");if(o)o.style.display="no
 var _trHome=home;home=function(){_trHome.apply(this,arguments);if(USER&&TRU!=USER&&!(S.pin&&!unlocked())){TRU=USER;if(!S.tour)setTimeout(function(){if(!S.tour)tour(0)},400)}};
 
 /* AUTO-UPDATE CHECK */
-var APPN=2026121101,APPB="20261214m",UPDSH=false;
+var APPN=2026121101,APPB="20261214n",UPDSH=false;
 function updBar(){if(UPDSH)return;UPDSH=true;var b=document.createElement("div");b.id="updb";b.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:10001;background:#16a34a;color:#fff;border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;font-weight:800;box-shadow:0 6px 24px rgba(0,0,0,.4)";
 b.innerHTML='<span style="flex:1">'+T2("Вышла новая версия приложения","Ilovaning yangi versiyasi chiqdi")+'</span><button style="border:0;border-radius:12px;padding:8px 14px;font-weight:900;background:#fff;color:#166534" onclick="updGo()">'+T2("Обновить","Yangilash")+'</button>';document.body.appendChild(b)}
 function updGo(){try{save()}catch(e){}var u=location.href.split("#")[0].split("?")[0];location.replace(u+"?v="+Date.now())}
@@ -1535,22 +1535,21 @@ function xhq(){return "&n="+encodeURIComponent(USER||"")+"&h="+encodeURIComponen
 function xtoast(m){var d=document.createElement("div");d.textContent=m;d.style.cssText="position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1b1f4b;color:#fff;padding:12px 18px;border-radius:14px;z-index:9999;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.35);max-width:86%;text-align:center";document.body.appendChild(d);setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},3200)}
 function sumF(n){return String(n).replace(/\B(?=(\d{3})+$)/g," ")}
 window.exShop=function(){
- var h='<div class="hint" style="margin:10px 0">'+T2("Обменяйте накопленные монеты на реальные деньги. Курс: 5000 монет = 10 000 сумов. Количество ограничено: в месяц на всех учеников всего 7 пакетов по 10 000 сумов, 2 по 20 000, 2 по 40 000 и 1 на 70 000. Кто успел, тот и получил. Один ученик может взять не больше 2 пакетов в месяц. Деньги переводит учитель вручную, обычно в течение нескольких дней. Рейтинг при обмене не уменьшается.","Yig‘ilgan tangalarni haqiqiy pulga almashtiring. Kurs: 5000 tanga = 10 000 so‘m. Soni cheklangan: oyiga barcha o‘quvchilarga jami 7 ta 10 000 so‘mlik, 2 ta 20 000, 2 ta 40 000 va 1 ta 70 000 so‘mlik paket. Ulgurganga nasib. Bir o‘quvchi oyiga ko‘pi bilan 2 ta paket olishi mumkin. Pulni o‘qituvchi qo‘lda o‘tkazadi, odatda bir necha kun ichida. Almashtirganda reyting kamaymaydi.")+'</div>';
- h+='<p class="mute" style="margin:6px 0">'+T2("Номер карты или телефона для перевода:","Pul o‘tkazish uchun karta yoki telefon raqami:")+'</p><input id="xct" class="nm" maxlength="24" inputmode="tel" placeholder="8600 0000 0000 0000 / +998 90 000 00 00" value="'+esc(S.xc||"")+'">';
+ var h='<div class="hint" style="margin:10px 0">'+T2("Обменяйте накопленные монеты на реальные деньги. Курс: 5000 монет = 10 000 сумов. Количество ограничено: в месяц на всех учеников всего 7 пакетов по 10 000 сумов, 2 по 20 000, 2 по 40 000 и 1 на 70 000. Кто успел, тот и получил. Один ученик может взять не больше 2 пакетов в месяц. Рейтинг при обмене не уменьшается.","Yig‘ilgan tangalarni haqiqiy pulga almashtiring. Kurs: 5000 tanga = 10 000 so‘m. Soni cheklangan: oyiga barcha o‘quvchilarga jami 7 ta 10 000 so‘mlik, 2 ta 20 000, 2 ta 40 000 va 1 ta 70 000 so‘mlik paket. Ulgurganga nasib. Bir o‘quvchi oyiga ko‘pi bilan 2 ta paket olishi mumkin. Almashtirganda reyting kamaymaydi.")+'</div>';
+ h+='<div class="hint" style="margin:8px 0">📩 <b>'+T2("Чтобы получить деньги, свяжитесь с ","Pulni olish uchun bog‘laning: ")+'sobirov_19</b> '+T2("или","yoki")+' <b>+998902000675</b></div>';
  XPK.forEach(function(p){h+=shRow("💵",sumF(p[1])+" "+T2("сумов","so‘m"),T2("Спишется ","Yechiladi ")+p[2]+T2(" монет"," tanga")+'<span class="xl" data-k="'+p[0]+'"></span>','<button class="shb'+(wallet()<p[2]?' dis':'')+'" onclick="exDo(\''+p[0]+'\')">'+p[2]+' <span class="coin" style="width:1em;height:1em"></span></button>')});
  h+='<h2>'+T2("Мои заявки","Mening arizalarim")+'</h2><div id="xl"><p class="mute">…</p></div>';
  if(SHEET_URL&&USER)setTimeout(function(){sheetQ("a=xlist"+xhq()).then(function(r){var e=document.getElementById("xl");if(!e)return;if(r&&r.ok&&r.left)Object.keys(r.left).forEach(function(k){var q=document.querySelector('.xl[data-k="'+k+'"]');if(q)q.textContent=" · "+T2("в наличии в месяце: ","oyda mavjud: ")+r.left[k]});if(!r||!r.ok){e.innerHTML='<div class="hint">'+T2("Нет связи с сервером.","Server bilan aloqa yo‘q.")+'</div>';return}
   e.innerHTML=r.r.length?r.r.map(function(x){var st=/выпла/i.test(x.st)?"✅ "+T2("выплачено","to‘langan"):/отклон/i.test(x.st)?"❌ "+T2("отклонено","rad etilgan"):"⏳ "+T2("ожидает выплаты","to‘lov kutilmoqda");return '<div class="hint" style="margin:6px 0">'+esc(x.t)+' · <b>'+sumF(x.s)+'</b> '+T2("сумов","so‘m")+' · '+st+'</div>'}).join(""):'<p class="mute">'+T2("Заявок пока нет.","Hozircha arizalar yo‘q.")+'</p>'}).catch(function(){var e=document.getElementById("xl");if(e)e.innerHTML='<div class="hint">'+T2("Нет связи с сервером.","Server bilan aloqa yo‘q.")+'</div>'})},50);
  return h};
 window.exDo=function(k){
- var p=XPK.filter(function(x){return x[0]==k})[0],ct=((document.getElementById("xct")||{}).value||"").trim();
+ var p=XPK.filter(function(x){return x[0]==k})[0];
  if(!SHEET_URL||!USER||(S.pin&&!unlocked())){xtoast(T2("Нет связи с сервером","Server bilan aloqa yo‘q"));return}
  if(wallet()<p[2]){xtoast(T2("Недостаточно монет","Tangalar yetarli emas"));return}
- if(ct.replace(/\D/g,"").length<9){xtoast(T2("Введите номер карты или телефона","Karta yoki telefon raqamini kiriting"));return}
- if(!confirm(T2("Обменять "+p[2]+" монет на "+sumF(p[1])+" сумов?\nПеревод на: "+ct+"\nПроверьте номер, изменить заявку нельзя.","Yechiladi: "+p[2]+" tanga, olasiz: "+sumF(p[1])+" so‘m.\nRaqam: "+ct+"\nRaqamni tekshiring, arizani o‘zgartirib bo‘lmaydi.")))return;
- S.xc=ct;save();pushSoon();sheetPush();xtoast(T2("Отправка заявки…","Ariza yuborilmoqda…"));
- setTimeout(function(){sheetQ("a=xreq&k="+k+"&ct="+encodeURIComponent(ct)+xhq()).then(function(r){
-  if(r&&r.ok){S.sp=(S.sp||0)+r.coins;save();pushSoon();SHMSG="✅ "+T2("Заявка принята: "+sumF(r.sum)+" сумов. Учитель переведёт деньги вручную.","Ariza qabul qilindi: "+sumF(r.sum)+" so‘m. O‘qituvchi pulni qo‘lda o‘tkazadi.");shop();return}
+ if(!confirm(T2("Обменять "+p[2]+" монет на "+sumF(p[1])+" сумов?\nПосле этого свяжитесь с sobirov_19 или +998902000675.","Yechiladi: "+p[2]+" tanga, olasiz: "+sumF(p[1])+" so‘m.\nKeyin sobirov_19 yoki +998902000675 bilan bog‘laning.")))return;
+ sheetPush();xtoast(T2("Отправка заявки…","Ariza yuborilmoqda…"));
+ setTimeout(function(){sheetQ("a=xreq&k="+k+""+xhq()).then(function(r){
+  if(r&&r.ok){S.sp=(S.sp||0)+r.coins;save();pushSoon();SHMSG="✅ "+T2("Заявка принята: "+sumF(r.sum)+" сумов. Свяжитесь с sobirov_19 или +998902000675, чтобы получить деньги.","Ariza qabul qilindi: "+sumF(r.sum)+" so‘m. Pulni olish uchun sobirov_19 yoki +998902000675 bilan bog‘laning.");shop();return}
   var m={sold:T2("Пакеты этого месяца закончились","Bu oydagi paketlar tugagan"),limit:T2("Вы уже взяли 2 пакета в этом месяце","Siz bu oyda allaqachon 2 ta paket olgansiz"),low:T2("Монеты ещё не синхронизированы. Подождите минуту и повторите","Tangalar hali sinxronlanmagan. Bir daqiqa kutib, qayta urining"),contact:T2("Проверьте номер","Raqamni tekshiring"),auth:T2("Ошибка входа","Kirish xatosi"),busy:T2("Сервер занят, повторите","Server band, qayta urining")}[r&&r.err]||T2("Не удалось отправить","Yuborib bo‘lmadi");xtoast(m)}).catch(function(){xtoast(T2("Нет связи","Aloqa yo‘q"))})},2500)};
 
 /* ===== NEWBIE: welcome bonus + goal bar ===== */
